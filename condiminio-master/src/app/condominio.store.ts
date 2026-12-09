@@ -30,6 +30,13 @@ export type Assembleia = {
 };
 
 export type VotoProjeto = { morador: string; voto: 'favor' | 'contra' };
+export type ComprovanteProjeto = {
+  id: number;
+  nome: string;
+  tipo: string;
+  tamanho: number;
+  url: string;
+};
 export type ProjetoCondominio = {
   id: number;
   titulo: string;
@@ -39,6 +46,7 @@ export type ProjetoCondominio = {
   status: 'em_analise' | 'aprovado' | 'recusado';
   progresso: number;
   votos: VotoProjeto[];
+  comprovantes: ComprovanteProjeto[];
 };
 export type DenunciaProjeto = {
   id: number;
@@ -66,11 +74,12 @@ export class CondominioStore {
   private proximaAssembleiaId = 1;
   private proximoProjetoId = 1;
   private proximaDenunciaId = 1;
+  private proximoComprovanteId = 1;
 
   enviarProjeto(titulo: string, descricao: string, mediaPreco: number, enviadoPor: string): ProjetoCondominio {
     const projeto: ProjetoCondominio = {
       id: this.proximoProjetoId++, titulo, descricao, mediaPreco, enviadoPor,
-      status: 'em_analise', progresso: 0, votos: [],
+      status: 'em_analise', progresso: 0, votos: [], comprovantes: [],
     };
     this.projetos.unshift(projeto);
     return projeto;
@@ -109,6 +118,20 @@ export class CondominioStore {
   atualizarProgressoProjeto(id: number, progresso: number): void {
     const projeto = this.projetos.find((item) => item.id === id && item.status === 'aprovado');
     if (projeto) projeto.progresso = Math.max(0, Math.min(100, Math.round(progresso)));
+  }
+
+  adicionarComprovanteProjeto(projetoId: number, comprovante: Omit<ComprovanteProjeto, 'id'>): void {
+    const projeto = this.projetos.find((item) => item.id === projetoId && item.status === 'aprovado');
+    if (!projeto) return;
+    projeto.comprovantes.push({ id: this.proximoComprovanteId++, ...comprovante });
+  }
+
+  removerComprovanteProjeto(projetoId: number, comprovanteId: number): string | null {
+    const projeto = this.projetos.find((item) => item.id === projetoId && item.status === 'aprovado');
+    const indice = projeto?.comprovantes.findIndex((item) => item.id === comprovanteId) ?? -1;
+    if (!projeto || indice < 0) return null;
+    const [comprovante] = projeto.comprovantes.splice(indice, 1);
+    return comprovante.url;
   }
 
   criarAssembleia(titulo: string, data: string, horario: string, local: string, pauta: string): Assembleia {

@@ -133,8 +133,41 @@
       } @else {
         <div class="lista-cartoes">
           @for (projeto of projetosAprovados(); track projeto.id) {
-            <article class="cartao-assembleia projeto-card"><header class="linha-cartao"><h3>{{ projeto.titulo }}</h3><span class="estado realizada">{{ projeto.progresso === 100 ? 'Concluído' : 'Aprovado' }}</span></header><p class="descricao-projeto">{{ projeto.descricao }}</p><div class="preco-projeto"><span>Média de preço</span><strong>{{ formatarMoeda(projeto.mediaPreco) }}</strong></div><div class="progresso-cabecalho"><span>Progresso do projeto</span><strong>{{ projeto.progresso }}%</strong></div><progress class="barra-progresso" [value]="projeto.progresso" max="100">{{ projeto.progresso }}%</progress><p class="etapa-projeto">{{ projeto.progresso === 100 ? 'Projeto concluído' : projeto.progresso === 0 ? 'Aguardando início' : 'Projeto em execução' }}</p>
-              @if (perfil === 'sindico') { <label class="campo campo-progresso" for="progresso-{{ projeto.id }}">Atualizar andamento<input id="progresso-{{ projeto.id }}" #progressoInput type="range" min="0" max="100" step="5" [value]="projeto.progresso" (input)="atualizarProgresso(projeto, progressoInput.value)" /></label> }
+            <article class="cartao-assembleia projeto-card">
+              <header class="linha-cartao"><h3>{{ projeto.titulo }}</h3><span class="estado realizada">{{ projeto.progresso === 100 ? 'Concluído' : 'Aprovado' }}</span></header>
+              <p class="descricao-projeto">{{ projeto.descricao }}</p>
+              <div class="abas-projeto" role="tablist" [attr.aria-label]="'Informações de ' + projeto.titulo">
+                <button class="aba-projeto" type="button" role="tab" [attr.aria-selected]="abaProjeto(projeto.id) === 'resumo'" (click)="selecionarAbaProjeto(projeto.id, 'resumo')">Resumo</button>
+                <button class="aba-projeto" type="button" role="tab" [attr.aria-selected]="abaProjeto(projeto.id) === 'comprovantes'" (click)="selecionarAbaProjeto(projeto.id, 'comprovantes')">Comprovantes ({{ projeto.comprovantes.length }})</button>
+              </div>
+              @if (abaProjeto(projeto.id) === 'resumo') {
+                <div role="tabpanel">
+                  <div class="preco-projeto"><span>Média de preço</span><strong>{{ formatarMoeda(projeto.mediaPreco) }}</strong></div>
+                  <div class="progresso-cabecalho"><span>Progresso do projeto</span><strong>{{ projeto.progresso }}%</strong></div>
+                  <progress class="barra-progresso" [value]="projeto.progresso" max="100">{{ projeto.progresso }}%</progress>
+                  <p class="etapa-projeto">{{ projeto.progresso === 100 ? 'Projeto concluído' : projeto.progresso === 0 ? 'Aguardando início' : 'Projeto em execução' }}</p>
+                  @if (perfil === 'sindico') { <label class="campo campo-progresso" for="progresso-{{ projeto.id }}">Atualizar andamento<input id="progresso-{{ projeto.id }}" #progressoInput type="range" min="0" max="100" step="5" [value]="projeto.progresso" (input)="atualizarProgresso(projeto, progressoInput.value)" /></label> }
+                </div>
+              } @else {
+                <div class="painel-comprovantes" role="tabpanel">
+                  <p class="texto-comprovantes">Fotos, notas e outros arquivos para mostrar os gastos deste projeto.</p>
+                  @if (perfil === 'sindico') {
+                    <label class="campo campo-arquivos" for="comprovantes-{{ projeto.id }}">Adicionar fotos ou documentos<input id="comprovantes-{{ projeto.id }}" #arquivosInput type="file" multiple (change)="adicionarComprovantes(projeto, arquivosInput)" /></label>
+                  }
+                  @if (projeto.comprovantes.length === 0) {
+                    <p class="lista-comprovantes-vazia">Ainda não há comprovantes anexados.</p>
+                  } @else {
+                    <ul class="lista-comprovantes">
+                      @for (comprovante of projeto.comprovantes; track comprovante.id) {
+                        <li class="item-comprovante">
+                          <div class="detalhe-comprovante"><a [href]="comprovante.url" target="_blank" rel="noopener noreferrer">{{ comprovante.nome }}</a><small>{{ formatarTamanhoArquivo(comprovante.tamanho) }} · {{ comprovante.tipo }}</small></div>
+                          @if (perfil === 'sindico') { <button class="botao-remover-comprovante" type="button" (click)="removerComprovante(projeto, comprovante)" [attr.aria-label]="'Remover ' + comprovante.nome">Remover</button> }
+                        </li>
+                      }
+                    </ul>
+                  }
+                </div>
+              }
             </article>
           }
         </div>

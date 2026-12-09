@@ -1,5 +1,5 @@
 import { Component, inject, Input } from '@angular/core';
-import { Assembleia as Reuniao, CondominioStore, ProjetoCondominio } from '../condominio.store';
+import { Assembleia as Reuniao, ComprovanteProjeto, CondominioStore, ProjetoCondominio } from '../condominio.store';
 
 @Component({
   selector: 'app-assembleia',
@@ -14,6 +14,7 @@ export class Assembleia {
   mensagemErro = '';
   mensagemSucesso = '';
   denunciaAbertaId: number | null = null;
+  readonly abasProjeto: Record<number, 'resumo' | 'comprovantes'> = {};
 
   assembleias(): Reuniao[] {
     return this.store.assembleias;
@@ -89,6 +90,39 @@ export class Assembleia {
   atualizarProgresso(projeto: ProjetoCondominio, progresso: string): void {
     if (this.perfil !== 'sindico') return;
     this.store.atualizarProgressoProjeto(projeto.id, Number(progresso));
+  }
+
+  selecionarAbaProjeto(projetoId: number, aba: 'resumo' | 'comprovantes'): void {
+    this.abasProjeto[projetoId] = aba;
+  }
+
+  abaProjeto(projetoId: number): 'resumo' | 'comprovantes' {
+    return this.abasProjeto[projetoId] ?? 'resumo';
+  }
+
+  adicionarComprovantes(projeto: ProjetoCondominio, input: HTMLInputElement): void {
+    if (this.perfil !== 'sindico') return;
+    for (const arquivo of Array.from(input.files ?? [])) {
+      this.store.adicionarComprovanteProjeto(projeto.id, {
+        nome: arquivo.name,
+        tipo: arquivo.type || 'Tipo não identificado',
+        tamanho: arquivo.size,
+        url: URL.createObjectURL(arquivo),
+      });
+    }
+    input.value = '';
+  }
+
+  removerComprovante(projeto: ProjetoCondominio, comprovante: ComprovanteProjeto): void {
+    if (this.perfil !== 'sindico') return;
+    const url = this.store.removerComprovanteProjeto(projeto.id, comprovante.id);
+    if (url) URL.revokeObjectURL(url);
+  }
+
+  formatarTamanhoArquivo(bytes: number): string {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   }
 
   criar(titulo: string, data: string, horario: string, local: string, pauta: string): void {

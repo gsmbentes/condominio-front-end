@@ -82,6 +82,19 @@
 .etapa-projeto { margin-top: 6px; color: var(--cor-card-escuro); font-size: 12px; }
 .campo-progresso { margin-top: 14px; }
 .campo-progresso input { padding: 8px 0; accent-color: var(--cor-primaria); }
+.abas-projeto { display: flex; gap: 8px; margin-top: 17px; border-bottom: 1px solid var(--cor-input); }
+.aba-projeto { padding: 9px 12px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--cor-card-escuro); cursor: pointer; font: inherit; font-size: 13px; }
+.aba-projeto[aria-selected="true"] { border-bottom-color: var(--cor-primaria); color: var(--cor-primaria); font-weight: 700; }
+.painel-comprovantes { display: grid; gap: 12px; padding-top: 14px; }
+.texto-comprovantes, .lista-comprovantes-vazia { margin: 0; color: var(--cor-card-escuro); font-size: 13px; }
+.campo-arquivos input { padding: 9px; font-size: 12px; }
+.lista-comprovantes { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.item-comprovante { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--cor-input); border-radius: 8px; }
+.detalhe-comprovante { display: grid; min-width: 0; gap: 4px; }
+.detalhe-comprovante a { overflow-wrap: anywhere; color: var(--cor-card-escuro); font-size: 13px; font-weight: 700; }
+.detalhe-comprovante small { color: var(--cor-card-escuro); font-size: 11px; }
+.botao-remover-comprovante { flex: none; padding: 6px 9px; border: 1px solid var(--cor-input); border-radius: 7px; background: var(--cor-card); color: var(--cor-card-escuro); cursor: pointer; font: inherit; font-size: 11px; }
+.botao-remover-comprovante:hover { border-color: #b23d32; color: #b23d32; }
 @media (max-width: 600px) {
   .pagina-assembleia { width: calc(100% - 24px); margin: 20px auto; }
   .formulario-assembleia, .lista-assembleias { padding: 20px; }

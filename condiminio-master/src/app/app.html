@@ -81,7 +81,14 @@
         <strong>Síndico</strong>
         <span>Gerencie, resolva e acompanhe os chamados.</span>
       </button>
+
+      <button class="card-perfil" type="button" (click)="escolherPerfil('Portaria')" [attr.aria-pressed]="perfil_selecionado === 'Portaria'" >
+      <img class="icone-perfil" src="/condiminio-master/public/icones/5240283.webp" alt="icone Portaria">
+      <strong>Portaria</strong>
+      <span>Gerencie entregas e documentos em respectivo</span>
+      </button>
     </div>
+    
 
     @if (perfil_selecionado !== '') {
       <p class="font2">Perfil escolhido: {{ perfil_selecionado }}</p>
