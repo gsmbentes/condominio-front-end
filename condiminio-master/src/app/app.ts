@@ -7,9 +7,10 @@ import { inject } from '@angular/core';
 import { CondominioStore } from './condominio.store';
 import { Assembleia } from './assembleia/assembleia';
 import { aplicarMascaraCpf } from './cpf-mask';
+import { Portaria } from './portaria/portaria';
 
 @Component({
-  imports: [Chamados, Moradores, CadastroMorador, Assembleia, MatIconModule],
+  imports: [Chamados, Moradores, CadastroMorador, Assembleia, MatIconModule, Portaria],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -37,8 +38,11 @@ export class App {
       this.erroLogin = '';
       this.usuarioLogado = cpf;
 
-      this.telaAtual = 'inicio';
+      
     }
+    if (this.perfil_selecionado === 'portaria') {
+  this.telaAtual = 'inicio';
+}
   }
   formatarCpf(event: Event) {
     aplicarMascaraCpf(event);
@@ -105,5 +109,13 @@ export class App {
 
   quantidadeConcluidos() {
     return this.store.chamados.filter((chamado) => chamado.status === 'resolvido').length;
+  }
+  
+  abrirEntregas() {
+    this.telaAtual = 'entregas';
+  }
+  
+  abrirDocumentos() {
+    this.telaAtual = 'documentos';
   }
 }

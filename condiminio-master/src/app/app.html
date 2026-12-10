@@ -3,6 +3,8 @@
   <h1 class="font" style="text-align: left;">Veritas</h1>
   <p class="font" style="text-align: left;">Gestão do seu condomínio, num só lugar.</p>
 
+
+
 } @else if (telaAtual === 'cadastroMorador') {
 
   <h1 class="font"  style="text-align: left;">Criar conta</h1>
@@ -58,6 +60,16 @@
 
   <span class="cabecalho-oculto" aria-hidden="true"></span>
 
+} @else if (telaAtual === 'portaria') {
+
+  <h1 class="font">Entregas</h1>
+  <p class="font">Confira as encomendas do condomínio.</p>
+
+} @else if (telaAtual === 'portaria') {
+
+  <h1 class="font">Documentos</h1>
+  <p class="font">Documentos recebidos na portaria.</p>
+
 } @else {
 
   <h1 class="font">{{ title() }}</h1>
@@ -82,8 +94,8 @@
         <span>Gerencie, resolva e acompanhe os chamados.</span>
       </button>
 
-      <button class="card-perfil" type="button" (click)="escolherPerfil('Portaria')" [attr.aria-pressed]="perfil_selecionado === 'Portaria'" >
-      <img class="icone-perfil" src="/condiminio-master/public/icones/5240283.webp" alt="icone Portaria">
+      <button class="card-perfil" type="button" (click)="escolherPerfil('portaria')" [attr.aria-pressed]="perfil_selecionado === 'Portaria'" >
+      <img class="icone-perfil" src="/icones/5240283.webp" alt="icone Portaria">
       <strong>Portaria</strong>
       <span>Gerencie entregas e documentos em respectivo</span>
       </button>
@@ -185,7 +197,15 @@ Entrar
 }
 @if (telaAtual === 'inicio') {
   <section class="inicio-landing">
-    <p class="inicio-etiqueta">{{ perfil_selecionado === 'sindico' ? 'PAINEL DO SÍNDICO' : 'ÁREA DO MORADOR' }}</p>
+    <p class="inicio-etiqueta">
+  {{
+    perfil_selecionado === 'sindico'
+      ? 'PAINEL DO SÍNDICO'
+      : perfil_selecionado === 'portaria'
+        ? 'ÁREA DA PORTARIA'
+        : 'ÁREA DO MORADOR'
+  }}
+</p>
     <h2>Bem-vindo ao sistema Veritas</h2>
     <p>Olá, {{ usuarioLogado }}. Acompanhe as informações do seu condomínio em um só lugar.</p>
 
@@ -198,6 +218,7 @@ Entrar
     </div>
   </section>
 }
+
 @if (telaAtual === 'painelSindico') {
   <section class="painel-sindico">
     <header class="cabecalho-painel-sindico">
@@ -255,6 +276,22 @@ Entrar
 @if (telaAtual === 'analiseProjetos') {
   <app-assembleia [perfil]="perfil_selecionado" [usuarioLogado]="usuarioLogado" secao="analise"></app-assembleia>
 }
+
+
+@if (telaAtual === 'analiseProjetos') {
+  <app-assembleia [perfil]="perfil_selecionado" [usuarioLogado]="usuarioLogado" secao="analise"></app-assembleia>
+}
+
+@if (telaAtual === 'portaria') {
+  <app-portaria></app-portaria>
+}
+
+@if (telaAtual === 'cadastroMorador') {
+  <app-cadastro-morador
+  (voltarLogin)="voltarParaLogin()">
+  </app-cadastro-morador>
+}
+
 @if (telaAtual === 'cadastroMorador') {
   
 
@@ -263,7 +300,25 @@ Entrar
 </app-cadastro-morador>
 }
 
-@if (
+  @if (
+  usuarioLogado !== '' &&
+  telaAtual !== 'perfil' &&
+  telaAtual !== 'login' &&
+  perfil_selecionado === 'portaria'
+ ){
+    <nav class="barra-navegacao" aria-label="Navegação principal">
+    <button type="button" [class.ativo]="telaAtual === 'inicio'" (click)="abrirInicio()">
+      <mat-icon>home</mat-icon>
+      <span>Início</span>
+    </button>
+
+    <button type="button" [class.ativo]="telaAtual === 'perfilUsuario'" (click)="abrirPerfilUsuario()">
+      <mat-icon>person</mat-icon>
+      <span>Perfil</span>
+    </button>
+  </nav>
+  }
+@else if (
   usuarioLogado !== '' &&
   telaAtual !== 'perfil' &&
   telaAtual !== 'login' &&
