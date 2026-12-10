@@ -159,10 +159,16 @@ export class Assembleia {
   }
 
    abrirConfirmacaoExclusao(assembleia: Reuniao): void {
-    if (this.perfil !== 'sindico') return;
+  console.log('Clique no botão Excluir:', assembleia);
 
-    this.assembleiaParaExcluir = assembleia;
+  if (this.perfil !== 'sindico') {
+    console.log('O perfil não é síndico:', this.perfil);
+    return;
   }
+
+  this.assembleiaParaExcluir = assembleia;
+  console.log('Assembleia selecionada:', this.assembleiaParaExcluir);
+}
 
   cancelarExclusao(): void {
     this.assembleiaParaExcluir = null;
@@ -190,6 +196,9 @@ export class Assembleia {
   }
 
   this.assembleiaParaExcluir = null;
+}
+testarClique(): void {
+  alert('O Angular reconheceu o clique!');
 }
 }
 

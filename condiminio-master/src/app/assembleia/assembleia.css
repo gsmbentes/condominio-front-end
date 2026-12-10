@@ -103,3 +103,203 @@
   .botao-agendar { width: 100%; }
   .cabecalho-analise { padding: 20px; }
 }
+
+/* ==============================
+   BOTÕES DAS AÇÕES DA ASSEMBLEIA
+================================ */
+.acoes-assembleia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.acoes-assembleia .botao-realizada,
+.acoes-assembleia .botao-excluir-assembleia {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: auto;
+  min-width: 0;
+  height: 38px;
+  padding: 0 13px;
+  margin: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.botao-realizada {
+  background: var(--cor-input);
+  color: var(--cor-card-escuro);
+}
+
+.botao-realizada:hover {
+  border-color: var(--cor-primaria);
+  background: var(--cor-card);
+  transform: translateY(-1px);
+}
+
+.botao-excluir-assembleia {
+  background: var(--cor-card);
+  color: #b23d32;
+  border-color: rgba(178, 61, 50, .3);
+}
+
+.botao-excluir-assembleia:hover {
+  background: rgba(178, 61, 50, .08);
+  border-color: #b23d32;
+  transform: translateY(-1px);
+}
+
+/* ==============================
+   FUNDO DO MODAL
+================================ */
+
+.modal-exclusao-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 25, 30, .58);
+  backdrop-filter: blur(4px);
+  animation: aparecer-overlay .2s ease;
+}
+
+/* ==============================
+   CAIXA DE CONFIRMAÇÃO
+================================ */
+
+.modal-exclusao {
+  width: min(100%, 430px);
+  padding: 28px;
+  border: 1px solid var(--cor-input);
+  border-radius: 16px;
+  background: var(--cor-card);
+  color: var(--cor-card-escuro);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .22);
+  animation: aparecer-modal .22s ease;
+}
+
+.modal-exclusao h2 {
+  margin: 0 0 12px;
+  color: var(--cor-card-escuro);
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.modal-exclusao p {
+  margin: 9px 0;
+  color: var(--cor-card-escuro);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.modal-exclusao p strong {
+  color: #b23d32;
+}
+
+.acoes-modal-exclusao {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--cor-input);
+}
+
+/* ==============================
+   BOTÕES DO MODAL
+================================ */
+
+.botao-cancelar-exclusao,
+.botao-confirmar-exclusao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.botao-cancelar-exclusao {
+  border-color: var(--cor-input);
+  background: var(--cor-input);
+  color: var(--cor-card-escuro);
+}
+
+.botao-cancelar-exclusao:hover {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+.botao-confirmar-exclusao {
+  border-color: #b23d32;
+  background: #b23d32;
+  color: #fff;
+}
+
+.botao-confirmar-exclusao:hover {
+  background: #922f27;
+  border-color: #922f27;
+  transform: translateY(-1px);
+}
+
+.botao-cancelar-exclusao:focus-visible,
+.botao-confirmar-exclusao:focus-visible,
+.botao-excluir-assembleia:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--cor-primaria) 40%, transparent);
+  outline-offset: 3px;
+}
+
+/* ==============================
+   ANIMAÇÕES
+================================ */
+
+@keyframes aparecer-overlay {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes aparecer-modal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==============================
+   RESPONSIVIDADE
+================================ */
+
+@media (max-width: 480px) {
+  .modal-exclusao {
+    padding: 22px;
+  }
+
+  .acoes-modal-exclusao {
+    flex-direction: column-reverse;
+  }
+
+  .botao-cancelar-exclusao,
+  .botao-confirmar-exclusao {
+    width: 100%;
+  }
+}
