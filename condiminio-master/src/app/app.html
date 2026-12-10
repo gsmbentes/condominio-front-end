@@ -1,13 +1,12 @@
+
 @if (telaAtual === 'login' && perfil_selecionado === 'morador') {
 
   <h1 class="font" style="text-align: left;">Veritas</h1>
   <p class="font" style="text-align: left;">Gestão do seu condomínio, num só lugar.</p>
 
-
-
 } @else if (telaAtual === 'cadastroMorador') {
 
-  <h1 class="font"  style="text-align: left;">Criar conta</h1>
+  <h1 class="font" style="text-align: left;">Criar conta</h1>
   <p class="font" style="text-align: left;">
     Utilize o código de convite enviado pelo síndico
     <br>
@@ -42,7 +41,7 @@
 
   <span class="cabecalho-oculto" aria-hidden="true"></span>
 
-} @else if (telaAtual === 'moradores') {
+} @else if (telaAtual === 'moradores' || telaAtual === 'painelSindico') {
 
   <span class="cabecalho-oculto" aria-hidden="true"></span>
 
@@ -56,19 +55,10 @@
   <h1 class="font">Análise de projetos</h1>
   <p class="font">Projetos aprovados e acompanhamento da execução.</p>
 
-} @else if (telaAtual === 'painelSindico') {
-
-  <span class="cabecalho-oculto" aria-hidden="true"></span>
-
 } @else if (telaAtual === 'portaria') {
 
   <h1 class="font">Entregas</h1>
   <p class="font">Confira as encomendas do condomínio.</p>
-
-} @else if (telaAtual === 'portaria') {
-
-  <h1 class="font">Documentos</h1>
-  <p class="font">Documentos recebidos na portaria.</p>
 
 } @else {
 
@@ -77,30 +67,49 @@
 
 }
 
+
+<!-- ESCOLHA DE PERFIL -->
+
 @if (telaAtual === 'perfil') {
   <section class="cartao-acesso">
     <h2>Escolha seu perfil</h2>
 
     <div class="opcoes-perfil">
-      <button class="card-perfil" type="button" (click)="escolherPerfil('morador')" [attr.aria-pressed]="perfil_selecionado === 'morador'">
+
+      <button
+        class="card-perfil"
+        type="button"
+        (click)="escolherPerfil('morador')"
+        [attr.aria-pressed]="perfil_selecionado === 'morador'">
+
         <img class="icone-perfil" src="/icones/morador.webp" alt="Ícone de morador">
         <strong>Morador</strong>
         <span>Abra e acompanhe os seus chamados.</span>
       </button>
 
-      <button class="card-perfil" type="button" (click)="escolherPerfil('sindico')" [attr.aria-pressed]="perfil_selecionado === 'sindico'">
+      <button
+        class="card-perfil"
+        type="button"
+        (click)="escolherPerfil('sindico')"
+        [attr.aria-pressed]="perfil_selecionado === 'sindico'">
+
         <img class="icone-perfil" src="/icones/sindico.webp" alt="Ícone de síndico">
         <strong>Síndico</strong>
         <span>Gerencie, resolva e acompanhe os chamados.</span>
       </button>
 
-      <button class="card-perfil" type="button" (click)="escolherPerfil('portaria')" [attr.aria-pressed]="perfil_selecionado === 'Portaria'" >
-      <img class="icone-perfil" src="/icones/5240283.webp" alt="icone Portaria">
-      <strong>Portaria</strong>
-      <span>Gerencie entregas e documentos em respectivo</span>
+      <button
+        class="card-perfil"
+        type="button"
+        (click)="escolherPerfil('portaria')"
+        [attr.aria-pressed]="perfil_selecionado === 'portaria'">
+
+        <img class="icone-perfil" src="/icones/5240283.webp" alt="Ícone de portaria">
+        <strong>Portaria</strong>
+        <span>Gerencie entregas e documentos.</span>
       </button>
+
     </div>
-    
 
     @if (perfil_selecionado !== '') {
       <p class="font2">Perfil escolhido: {{ perfil_selecionado }}</p>
@@ -111,70 +120,87 @@
     } @else {
       <p>Escolha como deseja entrar no sistema.</p>
     }
+
   </section>
 }
 
-@if (telaAtual === 'login'){
+
+<!-- LOGIN -->
+
+@if (telaAtual === 'login') {
   <section class="login-container">
-<button class="botao-voltar"  type="button" (click)="voltarParaPerfil() ">voltar para perfil</button>
 
-<h4>Entrar</h4>
-<div class="campo-login">
-  <label for="identificador">CPF</label>
+    <button class="botao-voltar" type="button" (click)="voltarParaPerfil()">
+      Voltar para perfil
+    </button>
 
-  <input
-    id="identificador"
-    #identificadorInput
-    type="text"
-    inputmode="numeric"
-    maxlength="14"
-    autocomplete="username"
-    placeholder="000.000.000-00"
-    (input)="formatarCpf($event)"
-    required>
-</div>
+    <h4>Entrar</h4>
 
-<div class="campo-login">
-  <label for="senha">Senha</label>
+    <div class="campo-login">
+      <label for="identificador">CPF</label>
 
-  <input
-    id="senha"
-    #senhaInput
-    maxlength="8"
-    type="password"
-    autocomplete="current-password"
-    placeholder="******"
-    required>
-</div>
+      <input
+        id="identificador"
+        #identificadorInput
+        type="text"
+        inputmode="numeric"
+        maxlength="14"
+        autocomplete="username"
+        placeholder="000.000.000-00"
+        (input)="formatarCpf($event)"
+        required>
+    </div>
 
-<button
-class="botao-entrar"
-(click)="fazerLogin(identificadorInput.value, senhaInput.value)">
-Entrar
-</button>
-@if (perfil_selecionado === 'morador') {
-  <span
-    class="dourado"
-    (click)="abrirCadastroMorador()">
-    Ainda não tem conta? Cadastrar-se
-</span>
+    <div class="campo-login">
+      <label for="senha">Senha</label>
+
+      <input
+        id="senha"
+        #senhaInput
+        maxlength="8"
+        type="password"
+        autocomplete="current-password"
+        placeholder="******"
+        required>
+    </div>
+
+    <button
+      class="botao-entrar"
+      type="button"
+      (click)="fazerLogin(identificadorInput.value, senhaInput.value)">
+      Entrar
+    </button>
+
+    @if (perfil_selecionado === 'morador') {
+      <span
+        class="dourado"
+        (click)="abrirCadastroMorador()">
+        Ainda não tem conta? Cadastrar-se
+      </span>
+    }
+
+    @if (erroLogin !== '') {
+      <p class="mensagem-erro">{{ erroLogin }}</p>
+    }
+
+  </section>
 }
 
-@if (erroLogin !== '') {
-  <p class="mensagem-erro">{{ erroLogin }}</p>
-}
-</section>
-}
+
+<!-- CHAMADOS DO MORADOR E ACESSO AO SISTEMA -->
+
 @if (telaAtual === 'sistema') {
+
   @if (perfil_selecionado === 'sindico') {
-    <button class="botao-voltar" (click)="voltarParaPainelSindico()">
+    <button class="botao-voltar" type="button" (click)="voltarParaPainelSindico()">
       Voltar ao painel do síndico
     </button>
   }
+
   @if (perfil_selecionado === 'morador' && telaChamadosAtual !== 'novo' && telaChamadosAtual !== 'detalheMorador') {
-    <button class="botao-voltar" (click)="sair()">
-    Sair do app
-  </button>
+    <button class="botao-voltar" type="button" (click)="sair()">
+      Sair do app
+    </button>
   }
 
   <app-chamados
@@ -183,176 +209,287 @@ Entrar
     (telaMudou)="atualizarTelaChamados($event)">
   </app-chamados>
 }
+
+
+<!-- CHAMADOS DO SÍNDICO -->
+
 @if (telaAtual === 'chamadosSindico') {
+
   @if (telaChamadosAtual !== 'detalheSindico') {
-    <button class="botao-voltar voltar-painel-sindico" type="button" (click)="voltarParaPainelSindico()">
+    <button
+      class="botao-voltar voltar-painel-sindico"
+      type="button"
+      (click)="voltarParaPainelSindico()">
       Voltar ao painel do síndico
     </button>
   }
+
   <app-chamados
     perfil="sindico"
     [usuarioLogado]="usuarioLogado"
     (telaMudou)="atualizarTelaChamados($event)">
   </app-chamados>
 }
+
+
+<!-- INÍCIO -->
+
 @if (telaAtual === 'inicio') {
   <section class="inicio-landing">
+
     <p class="inicio-etiqueta">
-  {{
-    perfil_selecionado === 'sindico'
-      ? 'PAINEL DO SÍNDICO'
-      : perfil_selecionado === 'portaria'
-        ? 'ÁREA DA PORTARIA'
-        : 'ÁREA DO MORADOR'
-  }}
-</p>
+      {{
+        perfil_selecionado === 'sindico'
+          ? 'PAINEL DO SÍNDICO'
+          : perfil_selecionado === 'portaria'
+            ? 'ÁREA DA PORTARIA'
+            : 'ÁREA DO MORADOR'
+      }}
+    </p>
+
     <h2>Bem-vindo ao sistema Veritas</h2>
-    <p>Olá, {{ usuarioLogado }}. Acompanhe as informações do seu condomínio em um só lugar.</p>
+
+    <p>
+      Olá, {{ usuarioLogado }}.
+      Acompanhe as informações do seu condomínio em um só lugar.
+    </p>
 
     <div class="inicio-destaque">
       <mat-icon>home_work</mat-icon>
+
       <div>
         <strong>Residencial Jardim das Acácias</strong>
         <span>Use o menu abaixo para acessar suas funções.</span>
       </div>
     </div>
+
   </section>
 }
 
+
+<!-- PAINEL DO SÍNDICO -->
+
 @if (telaAtual === 'painelSindico') {
   <section class="painel-sindico">
+
     <header class="cabecalho-painel-sindico">
       <h2>Painel do síndico</h2>
       <p>Residencial Jardim das Acácias</p>
     </header>
 
     <div class="indicadores-sindico">
-      <article><strong>0</strong><span>Moradores cadastrados</span></article>
-      <article><strong class="indicador-dourado">{{  quantidadeAbertos() }}</strong><span>Chamados abertos</span></article>
-      <article><strong class="indicador-dourado">{{ quantidadeEmAndamento() }}</strong><span>Em andamento</span></article>
-      <article><strong class="indicador-verde">{{ quantidadeConcluidos() }}</strong><span>Concluídos</span></article>
+      <article>
+        <strong>0</strong>
+        <span>Moradores cadastrados</span>
+      </article>
+
+      <article>
+        <strong class="indicador-dourado">{{ quantidadeAbertos() }}</strong>
+        <span>Chamados abertos</span>
+      </article>
+
+      <article>
+        <strong class="indicador-dourado">{{ quantidadeEmAndamento() }}</strong>
+        <span>Em andamento</span>
+      </article>
+
+      <article>
+        <strong class="indicador-verde">{{ quantidadeConcluidos() }}</strong>
+        <span>Concluídos</span>
+      </article>
     </div>
 
     <h3 class="titulo-acesso-rapido">Acesso rápido</h3>
+
     <div class="acessos-rapidos">
+
       <button type="button" (click)="abrirTodosChamadosSindico()">
-        <span><strong>Gerenciar chamados</strong><small>Ver e atualizar os chamados</small></span>
+        <span>
+          <strong>Gerenciar chamados</strong>
+          <small>Ver e atualizar os chamados</small>
+        </span>
         <mat-icon>arrow_forward</mat-icon>
       </button>
 
       <button type="button" (click)="abrirMoradores()">
-        <span><strong>Gerar código de convite</strong><small>Liberar cadastro de uma unidade</small></span>
+        <span>
+          <strong>Gerar código de convite</strong>
+          <small>Liberar cadastro de uma unidade</small>
+        </span>
         <mat-icon>arrow_forward</mat-icon>
       </button>
+
       <button type="button" (click)="abrirAssembleia()">
-        <span><strong>Organizar assembleia</strong><small>Agendar reunião e publicar a pauta</small></span>
+        <span>
+          <strong>Organizar assembleia</strong>
+          <small>Agendar reunião e publicar a pauta</small>
+        </span>
         <mat-icon>arrow_forward</mat-icon>
       </button>
+
       <button type="button" (click)="abrirAnaliseProjetos()">
-        <span><strong>Análise de projetos</strong><small>Revisar propostas e acompanhar a execução</small></span>
+        <span>
+          <strong>Análise de projetos</strong>
+          <small>Revisar propostas e acompanhar a execução</small>
+        </span>
         <mat-icon>arrow_forward</mat-icon>
       </button>
+
     </div>
   </section>
 }
+
+
+<!-- PERFIL DO USUÁRIO -->
+
 @if (telaAtual === 'perfilUsuario') {
   <section class="pagina-perfil-vazia">
+
     <div class="avatar-perfil" aria-hidden="true">
       <mat-icon>person</mat-icon>
     </div>
-    <h2>Perfil do {{
-      perfil_selecionado === 'sindico'
-      ? 'síndico'
-      : perfil_selecionado === 'portaria'
-        ? 'portaria'
-        : 'morador'
+
+    <h2>
+      Perfil do {{
+        perfil_selecionado === 'sindico'
+          ? 'síndico'
+          : perfil_selecionado === 'portaria'
+            ? 'portaria'
+            : 'morador'
       }}
     </h2>
+
     <p>{{ usuarioLogado }}</p>
-    <button class="botao-escolher-perfil" type="button" (click)="sair()">
+
+    <button
+      class="botao-escolher-perfil"
+      type="button"
+      (click)="sair()">
       Voltar para escolha de perfil
     </button>
+
   </section>
 }
+
+
+<!-- MORADORES -->
+
 @if (telaAtual === 'moradores') {
-  <app-moradores (voltarPainel)="voltarParaPainelSindico()"></app-moradores>
-} 
+  <app-moradores
+    (voltarPainel)="voltarParaPainelSindico()">
+  </app-moradores>
+}
+
+
+<!-- ASSEMBLEIA -->
+
 @if (telaAtual === 'assembleia') {
-  <app-assembleia [perfil]="perfil_selecionado" [usuarioLogado]="usuarioLogado"></app-assembleia>
-}
-@if (telaAtual === 'analiseProjetos') {
-  <app-assembleia [perfil]="perfil_selecionado" [usuarioLogado]="usuarioLogado" secao="analise"></app-assembleia>
+  <app-assembleia
+    [perfil]="perfil_selecionado"
+    [usuarioLogado]="usuarioLogado">
+  </app-assembleia>
 }
 
 
+<!-- ANÁLISE DE PROJETOS -->
+
 @if (telaAtual === 'analiseProjetos') {
-  <app-assembleia [perfil]="perfil_selecionado" [usuarioLogado]="usuarioLogado" secao="analise"></app-assembleia>
+  <app-assembleia
+    [perfil]="perfil_selecionado"
+    [usuarioLogado]="usuarioLogado"
+    secao="analise">
+  </app-assembleia>
 }
+
+
+<!-- PORTARIA -->
 
 @if (telaAtual === 'portaria') {
   <app-portaria></app-portaria>
 }
 
+
+<!-- CADASTRO DO MORADOR -->
+
 @if (telaAtual === 'cadastroMorador') {
   <app-cadastro-morador
-  (voltarLogin)="voltarParaLogin()">
+    (voltarLogin)="voltarParaLogin()">
   </app-cadastro-morador>
 }
 
-@if (telaAtual === 'cadastroMorador') {
-  
 
-  <app-cadastro-morador
-  (voltarLogin)="voltarParaLogin()">
-</app-cadastro-morador>
-}
+<!-- BARRA DE NAVEGAÇÃO -->
 
-  @if (
-  usuarioLogado !== '' &&
-  telaAtual !== 'perfil' &&
-  telaAtual !== 'login' &&
-  perfil_selecionado === 'portaria'
- ){
-    <nav class="barra-navegacao" aria-label="Navegação principal">
-    <button type="button" [class.ativo]="telaAtual === 'inicio'" (click)="abrirInicio()">
-      <mat-icon>home</mat-icon>
-      <span>Início</span>
-    </button>
-
-    <button type="button" [class.ativo]="telaAtual === 'perfilUsuario'" (click)="abrirPerfilUsuario()">
-      <mat-icon>person</mat-icon>
-      <span>Perfil</span>
-    </button>
-  </nav>
-  }
-@else if (
+@if (
   usuarioLogado !== '' &&
   telaAtual !== 'perfil' &&
   telaAtual !== 'login' &&
   telaAtual !== 'cadastroMorador'
 ) {
+
   <nav class="barra-navegacao" aria-label="Navegação principal">
-    <button type="button" [class.ativo]="telaAtual === 'inicio'" (click)="abrirInicio()">
-      <mat-icon>home</mat-icon>
-      <span>Início</span>
-    </button>
 
-    <button type="button" [class.ativo]="telaAtual === 'sistema' || telaAtual === 'painelSindico' || telaAtual === 'chamadosSindico'" (click)="abrirChamados()">
-      <mat-icon>assignment</mat-icon>
-      <span>Chamados</span>
-    </button>
+    @if (perfil_selecionado === 'portaria') {
 
-    <button type="button" [class.ativo]="telaAtual === 'assembleia'" (click)="abrirAssembleia()">
-      <mat-icon>groups</mat-icon>
-      <span>Assembleia</span>
-    </button>
-    <button type="button" [class.ativo]="telaAtual === 'analiseProjetos'" (click)="abrirAnaliseProjetos()">
-      <mat-icon>analytics</mat-icon>
-      <span>Análises</span>
-    </button>
-    <button type="button" [class.ativo]="telaAtual === 'perfilUsuario'" (click)="abrirPerfilUsuario()">
-      <mat-icon>person</mat-icon>
-      <span>Perfil</span>
-    </button>
+      <button
+        type="button"
+        [class.ativo]="telaAtual === 'inicio'"
+        (click)="abrirInicio()">
+        <mat-icon>home</mat-icon>
+        <span>Início</span>
+      </button>
+
+      <button
+        type="button"
+        [class.ativo]="telaAtual === 'perfilUsuario'"
+        (click)="abrirPerfilUsuario()">
+        <mat-icon>person</mat-icon>
+        <span>Perfil</span>
+      </button>
+
+    } @else {
+
+      <button
+        type="button"
+        [class.ativo]="telaAtual === 'inicio'"
+        (click)="abrirInicio()">
+        <mat-icon>home</mat-icon>
+        <span>Início</span>
+      </button>
+
+      <button
+        type="button"
+        [class.ativo]="telaAtual === 'sistema' || telaAtual === 'painelSindico' || telaAtual === 'chamadosSindico'"
+        (click)="abrirChamados()">
+        <mat-icon>assignment</mat-icon>
+        <span>Chamados</span>
+      </button>
+
+      <button
+        type="button"
+        [class.ativo]="telaAtual === 'assembleia'"
+        (click)="abrirAssembleia()">
+        <mat-icon>groups</mat-icon>
+        <span>Assembleia</span>
+      </button>
+
+      <button
+        type="button"
+        [class.ativo]="telaAtual === 'analiseProjetos'"
+        (click)="abrirAnaliseProjetos()">
+        <mat-icon>analytics</mat-icon>
+        <span>Análises</span>
+      </button>
+
+      <button
+        type="button"
+        [class.ativo]="telaAtual === 'perfilUsuario'"
+        (click)="abrirPerfilUsuario()">
+        <mat-icon>person</mat-icon>
+        <span>Perfil</span>
+      </button>
+
+    }
+
   </nav>
 }
