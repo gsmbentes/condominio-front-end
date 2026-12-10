@@ -260,7 +260,14 @@ Entrar
     <div class="avatar-perfil" aria-hidden="true">
       <mat-icon>person</mat-icon>
     </div>
-    <h2>Perfil do {{ perfil_selecionado === 'sindico' ? 'síndico' : 'morador' }}</h2>
+    <h2>Perfil do {{
+      perfil_selecionado === 'sindico'
+      ? 'síndico'
+      : perfil_selecionado === 'portaria'
+        ? 'portaria'
+        : 'morador'
+      }}
+    </h2>
     <p>{{ usuarioLogado }}</p>
     <button class="botao-escolher-perfil" type="button" (click)="sair()">
       Voltar para escolha de perfil
