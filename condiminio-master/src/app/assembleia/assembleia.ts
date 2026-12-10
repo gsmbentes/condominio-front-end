@@ -158,28 +158,38 @@ export class Assembleia {
       .format(new Date(`${data}T12:00:00Z`));
   }
 
-  abrirConfirmacaoExclusao(assembleia: Reuniao): void {
-  if (this.perfil !== 'sindico') return;
+   abrirConfirmacaoExclusao(assembleia: Reuniao): void {
+    if (this.perfil !== 'sindico') return;
 
-  this.assembleiaParaExcluir = assembleia;
-}
+    this.assembleiaParaExcluir = assembleia;
+  }
 
-cancelarExclusao(): void {
-  this.assembleiaParaExcluir = null;
-}
+  cancelarExclusao(): void {
+    this.assembleiaParaExcluir = null;
+  }
 
-confirmarExclusao(): void {
-  if (this.perfil !== 'sindico' || !this.assembleiaParaExcluir) return;
+  confirmarExclusao(): void {
+  console.log('Botão de excluir foi clicado!');
+
+  if (this.perfil !== 'sindico' || !this.assembleiaParaExcluir) {
+    console.log('Perfil incorreto ou nenhuma assembleia selecionada.');
+    return;
+  }
 
   const id = this.assembleiaParaExcluir.id;
-
   const excluida = this.store.excluirAssembleia(id);
+
+  console.log('Resultado da exclusão:', excluida);
 
   if (excluida) {
     this.mensagemSucesso = 'Assembleia excluída com sucesso!';
     this.mensagemErro = '';
+  } else {
+    this.mensagemErro = 'Não foi possível encontrar essa assembleia.';
+    this.mensagemSucesso = '';
   }
 
   this.assembleiaParaExcluir = null;
 }
 }
+
