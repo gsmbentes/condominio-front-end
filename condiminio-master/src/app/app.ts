@@ -38,11 +38,8 @@ export class App {
       this.erroLogin = '';
       this.usuarioLogado = cpf;
 
-      
+      this.telaAtual = 'inicio'
     }
-    if (this.perfil_selecionado === 'portaria') {
-  this.telaAtual = 'inicio';
-}
   }
   formatarCpf(event: Event) {
     aplicarMascaraCpf(event);
