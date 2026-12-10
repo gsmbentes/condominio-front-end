@@ -27,7 +27,7 @@ export type Assembleia = {
   local: string;
   pauta: string;
   status: 'agendada' | 'realizada';
-};
+}
 
 export type VotoProjeto = { morador: string; voto: 'favor' | 'contra' };
 export type ComprovanteProjeto = {
@@ -145,7 +145,20 @@ export class CondominioStore {
   marcarAssembleiaRealizada(assembleia: Assembleia): void {
     assembleia.status = 'realizada';
   }
+ 
+  excluirAssembleia(id: number): boolean {
+  const indice = this.assembleias.findIndex(
+    assembleia => assembleia.id === id
+  );
 
+  if (indice === -1) return false;
+
+  this.assembleias.splice(indice, 1);
+
+  return true;
+}
+
+  
   cadastrarMorador(bloco: string, apartamento: string): Morador {
     const apartamentoJaCadastrado = this.moradores.some(
       (morador) =>

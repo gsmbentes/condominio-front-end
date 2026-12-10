@@ -1,6 +1,10 @@
 import { Component, inject, Input } from '@angular/core';
-import { Assembleia as Reuniao, ComprovanteProjeto, CondominioStore, ProjetoCondominio } from '../condominio.store';
-
+import {
+  Assembleia as Reuniao,
+  ComprovanteProjeto,
+  CondominioStore,
+  ProjetoCondominio
+} from '../condominio.store';
 @Component({
   selector: 'app-assembleia',
   templateUrl: './assembleia.html',
@@ -13,6 +17,7 @@ export class Assembleia {
   private readonly store = inject(CondominioStore);
   mensagemErro = '';
   mensagemSucesso = '';
+  assembleiaParaExcluir: Reuniao | null = null;
   denunciaAbertaId: number | null = null;
   readonly abasProjeto: Record<number, 'resumo' | 'comprovantes'> = {};
 
@@ -152,4 +157,29 @@ export class Assembleia {
     return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' })
       .format(new Date(`${data}T12:00:00Z`));
   }
+
+  abrirConfirmacaoExclusao(assembleia: Reuniao): void {
+  if (this.perfil !== 'sindico') return;
+
+  this.assembleiaParaExcluir = assembleia;
+}
+
+cancelarExclusao(): void {
+  this.assembleiaParaExcluir = null;
+}
+
+confirmarExclusao(): void {
+  if (this.perfil !== 'sindico' || !this.assembleiaParaExcluir) return;
+
+  const id = this.assembleiaParaExcluir.id;
+
+  const excluida = this.store.excluirAssembleia(id);
+
+  if (excluida) {
+    this.mensagemSucesso = 'Assembleia excluída com sucesso!';
+    this.mensagemErro = '';
+  }
+
+  this.assembleiaParaExcluir = null;
+}
 }

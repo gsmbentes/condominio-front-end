@@ -30,9 +30,30 @@
             <article class="cartao-assembleia">
               <header class="linha-cartao"><h3>{{ assembleia.titulo }}</h3><span class="estado" [class.realizada]="assembleia.status === 'realizada'">{{ assembleia.status === 'realizada' ? 'Realizada' : 'Agendada' }}</span></header>
               <div class="detalhes-reuniao"><span>{{ formatarData(assembleia.data) }} · {{ assembleia.horario }}</span><span>{{ assembleia.local }}</span></div>
-              <div class="pauta-reuniao"><strong>Pauta</strong><p>{{ assembleia.pauta }}</p></div>
-              @if (perfil === 'sindico' && assembleia.status === 'agendada') { <button class="botao-realizada" type="button" (click)="marcarRealizada(assembleia)">Marcar como realizada</button> }
-            </article>
+                        <div class="pauta-reuniao"><strong>Pauta</strong><p>{{ assembleia.pauta }}</p></div>             
+                        @if (perfil === 'sindico') {
+            <div class="acoes-assembleia">
+            
+              @if (assembleia.status === 'agendada') {
+                <button
+                  class="botao-realizada"
+                  type="button"
+                  (click)="marcarRealizada(assembleia)">
+                  Marcar como realizada
+                </button>
+              }
+            
+              <button
+                class="botao-excluir-assembleia"
+                type="button"
+                (click)="abrirConfirmacaoExclusao(assembleia)">
+                <i class="bi bi-trash"></i>
+                Excluir
+              </button>
+            
+            </div>
+          }
+          </article>
           }
         </div>
       }
@@ -173,5 +194,47 @@
         </div>
       }
     </section>
+  }
+
+  @if (assembleiaParaExcluir) {
+    <div class="modal-exclusao-overlay">
+    <div class="modal-exclusao" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-exclusao">
+
+    <div class="icone-exclusao">
+      <i class="bi bi-exclamation-triangle"></i>
+    </div>
+    <h2 id="titulo-modal-exclusao">
+      Excluir Assembleia
+    </h2>
+
+    <p>
+      tem certeza que deseja exlcuir ?
+      <strong>{{assembleiaParaExcluir.titulo}}</strong>
+    </p>
+
+    <p class="aviso-exclusao">
+      Essa ação não poderá ser desfeita.
+    </p>
+
+    <div class="botoes-modal-exclusao">
+    
+       <button 
+       type="button"
+       class="botao-cancelar-exclusao"
+       (click)="cancelarExclusao()">
+       Cancelar
+      </button>
+
+      <button 
+      type="button"
+      class="botao-confirmar-exclusao"
+      (click)="confirmarExclusao()">
+      <i class="bi bi-trash"></i>
+       Sim, excluir
+      </button>
+    
+    </div>
+    </div>
+    </div>
   }
 </main>
