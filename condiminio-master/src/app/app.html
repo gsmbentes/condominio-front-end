@@ -372,6 +372,16 @@
 }
 
 
+
+<!-- PORTARIA -->
+@if (telaAtual === 'portaria') {
+  <app-portaria></app-portaria>
+}
+
+
+
+
+
 <!-- MORADORES -->
 
 @if (telaAtual === 'moradores') {
@@ -402,12 +412,6 @@
 }
 
 
-<!-- PORTARIA -->
-
-@if (telaAtual === 'portaria') {
-  <app-portaria></app-portaria>
-}
-
 
 <!-- CADASTRO DO MORADOR -->
 
@@ -427,7 +431,10 @@
   telaAtual !== 'cadastroMorador'
 ) {
 
-  <nav class="barra-navegacao" aria-label="Navegação principal">
+  <nav
+  class="barra-navegacao"
+  [class.nav-portaria]="perfil_selecionado === 'portaria'"
+  aria-label="Navegação principal">
 
     @if (perfil_selecionado === 'portaria') {
 
@@ -438,6 +445,14 @@
         <mat-icon>home</mat-icon>
         <span>Início</span>
       </button>
+      
+       <button 
+        type="button"
+        [class.ativo]="telaAtual === 'portaria'"
+        (click)="abrirPortaria()">
+        <mat-icon fontSet="material-symbols-outlined">concierge</mat-icon>      
+        <span>portaria</span>
+       </button>
 
       <button
         type="button"
@@ -446,6 +461,7 @@
         <mat-icon>person</mat-icon>
         <span>Perfil</span>
       </button>
+
 
     } @else {
 

@@ -85,6 +85,10 @@ export class App {
     this.telaAtual = 'inicio';
   }
 
+  abrirPortaria(){
+    this.telaAtual = 'portaria'
+  }
+
   abrirPerfilUsuario() {
     this.telaAtual = 'perfilUsuario';
   }
