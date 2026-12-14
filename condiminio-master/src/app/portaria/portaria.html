@@ -110,9 +110,11 @@
     }
 
     @if (entregaSelecionada.status !== 'feito') {
-      <button (click)="marcarComoFeito(entregaSelecionada)">
-        Marcar como feito
-      </button>
+      @if (podeEditarEntrega()) {
+        <button (click)="marcarComoFeito(entregaSelecionada!)">
+          Marcar como feito
+        </button>
+      }
     }
   </div>
 }

@@ -34,11 +34,11 @@ export type Entrega = {
   id:number;
   morador: string;
   descricao: string;
+  foto: string;
   fotoPedido?: string;
   descricaoEstado?: string;
   status: 'feito' | 'nãoFeito';
 }
-
 
 export type VotoProjeto = { morador: string; voto: 'favor' | 'contra' };
 export type ComprovanteProjeto = {

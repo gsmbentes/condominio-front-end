@@ -1,4 +1,4 @@
-import { Component,inject } from '@angular/core';
+import { Component,inject,Input } from '@angular/core';
 import { CondominioStore,Entrega } from '../condominio.store';
 @Component({
   selector: 'app-portaria',
@@ -11,7 +11,8 @@ export class Portaria {
   moradorSelecionado: string | null = null;
   private readonly store = inject(CondominioStore);
   entregas = this.store.entregas;
-  perfil = 'portaria';
+  @Input() perfil = '';
+  @Input() usuarioLogado = '';
 
   entregaSelecionada: Entrega | null = null;
 
@@ -89,6 +90,10 @@ adicionarFoto(event: Event) {
   };
 
   leitor.readAsDataURL(arquivo);
+}
+
+podeEditarEntrega(): boolean {
+  return this.perfil === 'portaria';
 }
 
 

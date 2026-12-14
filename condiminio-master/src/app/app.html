@@ -497,6 +497,15 @@
         <span>Análises</span>
       </button>
 
+        
+      <button 
+       type="button"
+       [class.ativo]="telaAtual === 'portaria'"
+       (click)="abrirPortaria()">
+       <mat-icon fontSet="material-symbols-outlined">concierge</mat-icon>      
+       <span>portaria</span>
+      </button>
+      
       <button
         type="button"
         [class.ativo]="telaAtual === 'perfilUsuario'"
@@ -504,7 +513,6 @@
         <mat-icon>person</mat-icon>
         <span>Perfil</span>
       </button>
-
     }
 
   </nav>
