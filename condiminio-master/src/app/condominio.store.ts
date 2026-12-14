@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, StreamingResourceOptions } from '@angular/core';
+import { Moradores } from './moradores/moradores';
 
 export type Morador = {
   nome: string;
@@ -28,6 +29,16 @@ export type Assembleia = {
   pauta: string;
   status: 'agendada' | 'realizada';
 }
+
+export type Entrega = {
+  id:number;
+  morador: string;
+  descricao: string;
+  fotoPedido?: string;
+  descricaoEstado?: string;
+  status: 'feito' | 'nãoFeito';
+}
+
 
 export type VotoProjeto = { morador: string; voto: 'favor' | 'contra' };
 export type ComprovanteProjeto = {
@@ -69,12 +80,36 @@ export class CondominioStore {
   readonly assembleias: Assembleia[] = [];
   readonly projetos: ProjetoCondominio[] = [];
   readonly denunciasProjetos: DenunciaProjeto[] = [];
+  readonly entregas: Entrega[] = [
+  {
+    id: 1,
+    morador: 'João Silva',
+    descricao: 'Encomenda da Amazon',
+    foto: '',
+    status: 'nãoFeito'
+  },
+  {
+    id: 2,
+    morador: 'Maria Oliveira',
+    descricao: 'Pacote de roupas',
+    foto: '',
+    status: 'feito'
+  },
+  {
+    id: 3,
+    morador: 'Carlos Santos',
+    descricao: 'Encomenda de eletrônicos',
+    foto: '',
+    status: 'nãoFeito'
+  }
+];
   private proximoCodigo = 1;
   private proximoChamadoId = 4;
   private proximaAssembleiaId = 1;
   private proximoProjetoId = 1;
   private proximaDenunciaId = 1;
   private proximoComprovanteId = 1;
+  private proximaEntregaId =  1;
 
   enviarProjeto(titulo: string, descricao: string, mediaPreco: number, enviadoPor: string): ProjetoCondominio {
     const projeto: ProjetoCondominio = {
@@ -191,4 +226,26 @@ export class CondominioStore {
   criarChamado(titulo: string, descricao: string, categoria: string, gravidade: number, criadoPor: string, perfilCriador: string): void {
     this.chamados.push({ id: this.proximoChamadoId++, titulo, descricao, categoria, gravidade, status: 'aberto', criadoPor, perfilCriador });
   }
+
+criarEntrega(morador: string, descricao: string, foto: string): Entrega {
+  const entrega: Entrega = {
+    id: this.proximaEntregaId++,
+    morador,
+    descricao,
+    foto,
+    status: 'nãoFeito'
+  };
+
+  this.entregas.unshift(entrega);
+
+  return entrega;
+}
+
+atualizarStatusEntrega(id:number,status: Entrega['status']): void {
+  const entrega = this.entregas.find(item => item.id === id);
+
+  if (entrega) {
+    entrega.status = status;
+  }
+}
 }

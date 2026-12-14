@@ -1,4 +1,118 @@
-<div class="portaria-container">
-  <h2>Portaria</h2>
-  <p>Bem-vindo ao painel da portaria.</p>
+@if (telaEntrega === 'lista') {
+
+<div class="conteudo-entregas">
+
+  <div class="filtros-entregas">
+
+    <button
+      [class.ativo]="filtroEntrega === 'todos'"
+      (click)="filtrarEntregas('todos')">
+      Todas
+    </button>
+
+    <button
+      [class.ativo]="filtroEntrega === 'nãoFeito'"
+      (click)="filtrarEntregas('nãoFeito')">
+      Não feitas
+    </button>
+
+    <button
+      [class.ativo]="filtroEntrega === 'feito'"
+      (click)="filtrarEntregas('feito')">
+      Feitas
+    </button>
+
+  </div>
+
+  <div class="grade-entregas">
+
+    @for (entrega of entregasFiltradas; track entrega.id) {
+
+      <div class="entrega-card">
+
+        <div class="entrega-cabecalho">
+          <h4>{{ entrega.morador }}</h4>
+
+          <span
+            class="status-entrega"
+            [class.status-feito]="entrega.status === 'feito'"
+            [class.status-nao-feito]="entrega.status === 'nãoFeito'">
+
+            {{ textoStatusEntrega(entrega) }}
+
+          </span>
+        </div>
+
+        <p>{{ entrega.descricao }}</p>
+
+        <button (click)="selecionarEntrega(entrega)">
+          Ver detalhes
+        </button>
+
+      </div>
+
+    } @empty {
+
+      <p class="sem-entregas">
+        Nenhuma entrega encontrada.
+      </p>
+
+    }
+
+  </div>
+
 </div>
+}
+
+@if (telaEntrega === 'detalhe' && entregaSelecionada) {
+  <div class="detalhe-entrega">
+
+    <button (click)="voltarLista()">Voltar</button>
+
+    <h2>Detalhes da entrega</h2>
+
+    <p><strong>Morador:</strong> {{entregaSelecionada.morador}}</p>
+    <p><strong>Descricao:</strong> {{entregaSelecionada.descricao}}</p>
+    <div class="campo-foto">
+
+  <h3>Foto da encomenda</h3>
+
+  @if (entregaSelecionada.foto) {
+
+    <img
+      [src]="entregaSelecionada.foto"
+      alt="Foto da encomenda"
+      class="foto-entrega"
+    >
+
+  } @else {
+
+    <p>Nenhuma foto adicionada.</p>
+
+  }
+
+  <label for="fotoEntrega" class="botao-foto">
+    Adicionar foto
+  </label>
+
+  <input
+    type="file"
+    id="fotoEntrega"
+    accept="image/*"
+    (change)="adicionarFoto($event)"
+  >
+
+</div>
+    <p><strong>Status:</strong> {{textoStatusEntrega(entregaSelecionada)}}</p>
+
+    @if (entregaSelecionada.foto) {
+      <img src="entregaSelecionada.foto" alt="foto da Entrega">
+    }
+
+    @if (entregaSelecionada.status !== 'feito') {
+      <button (click)="marcarComoFeito(entregaSelecionada)">
+        Marcar como feito
+      </button>
+    }
+  </div>
+}
