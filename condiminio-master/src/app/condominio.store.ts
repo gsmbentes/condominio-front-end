@@ -37,6 +37,7 @@ export type Entrega = {
   foto: string;
   fotoPedido?: string;
   descricaoEstado?: string;
+  criadoPor: string;
   status: 'feito' | 'nãoFeito';
 }
 
@@ -84,6 +85,7 @@ export class CondominioStore {
   {
     id: 1,
     morador: 'João Silva',
+    criadoPor: 'João Silva',
     descricao: 'Encomenda da Amazon',
     foto: '',
     status: 'nãoFeito'
@@ -91,6 +93,7 @@ export class CondominioStore {
   {
     id: 2,
     morador: 'Maria Oliveira',
+    criadoPor: 'Maria Oliveira',
     descricao: 'Pacote de roupas',
     foto: '',
     status: 'feito'
@@ -98,6 +101,7 @@ export class CondominioStore {
   {
     id: 3,
     morador: 'Carlos Santos',
+    criadoPor: 'Carlos Santos',
     descricao: 'Encomenda de eletrônicos',
     foto: '',
     status: 'nãoFeito'
@@ -227,12 +231,13 @@ export class CondominioStore {
     this.chamados.push({ id: this.proximoChamadoId++, titulo, descricao, categoria, gravidade, status: 'aberto', criadoPor, perfilCriador });
   }
 
-criarEntrega(morador: string, descricao: string, foto: string): Entrega {
+criarEntrega(morador: string, descricao: string, foto: string,criadoPor: string): Entrega {
   const entrega: Entrega = {
     id: this.proximaEntregaId++,
     morador,
     descricao,
     foto,
+    criadoPor,
     status: 'nãoFeito'
   };
 
