@@ -4,23 +4,52 @@
   min-height: calc(100dvh - 88px);
   background: #f5f3ee;
   box-sizing: border-box;
+  color: #292929;
 }
 
-.portaria-container {
+.portaria-container,
+.conteudo-entregas {
   width: 100%;
   min-height: inherit;
   padding: 24px;
   box-sizing: border-box;
-  background: #f5f3ee;
-  color: #292929;
-}/* Filtros de entregas */
+}
+
+/* ============================= */
+/* BOTÃO NOVA ENTREGA */
+/* ============================= */
+
+.botao-adicionar-entrega {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-left: auto;
+  border: none;
+  border-radius: 50%;
+  background: #252a2d;
+  color: #fff;
+  font-size: 27px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.botao-adicionar-entrega:hover {
+  background: #b87543;
+  transform: scale(1.05);
+}
+
+/* ============================= */
+/* FILTROS */
+/* ============================= */
+
 .filtros-entregas {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 25px;
+  margin: 25px 0;
   flex-wrap: wrap;
-  margin-top: 25px;
 }
 
 .filtros-entregas button {
@@ -41,33 +70,35 @@
 .filtros-entregas button.ativo {
   border-color: #c28a57;
   background: #f5f1ec;
+  color: #9c6036;
 }
 
-/* Lista de entregas */
+/* ============================= */
+/* LISTA DE ENTREGAS */
+/* ============================= */
+
 .grade-entregas {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-/* Cartão individual */
 .entrega-card {
   display: flex;
   flex-direction: column;
   gap: 14px;
   padding: 22px;
-  margin: 0;
   background: #fff;
-  border-radius: 10px;
+  border: 1px solid #eeeae4;
+  border-radius: 12px;
   transition: 0.2s;
 }
 
 .entrega-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
 }
 
-/* Cabeçalho do cartão */
 .entrega-cabecalho {
   display: flex;
   justify-content: space-between;
@@ -82,7 +113,6 @@
   font-weight: 700;
 }
 
-/* Status */
 .status-entrega {
   padding: 7px 15px;
   border-radius: 20px;
@@ -100,14 +130,13 @@
   background: #c94343;
 }
 
-/* Descrição */
 .entrega-card p {
   margin: 0;
   color: #555;
   font-size: 14px;
+  line-height: 1.5;
 }
 
-/* Botão */
 .entrega-card button {
   align-self: flex-start;
   padding: 10px 17px;
@@ -123,81 +152,39 @@
   background: #b87543;
 }
 
-/* Celular */
-@media (max-width: 550px) {
-  .entrega-card {
-    padding: 17px;
-  }
-
-  .entrega-cabecalho {
-    align-items: flex-start;
-  }
-
-  .filtros-entregas {
-    gap: 7px;
-  }
+.sem-entregas {
+  padding: 35px 20px;
+  text-align: center;
+  color: #888;
+  background: #fff;
+  border-radius: 12px;
 }
 
-.campo-foto {
+/* ============================= */
+/* DETALHES DA ENTREGA */
+/* ============================= */
+
+.detalhe-entrega {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 15px;
-}
-
-.campo-foto h3 {
-  color: #202b40;
-  font-size: 17px;
-}
-
-.campo-foto input[type="file"] {
-  display: none;
-}
-
-.botao-foto {
-  display: inline-block;
-  width: fit-content;
-  padding: 11px 18px;
-  border-radius: 8px;
-  background: #252a2d;
-  color: white;
-  cursor: pointer;
-}
-
-.botao-foto:hover {
-  background: #b87543;
-}
-
-.foto-entrega {
-  max-width: 350px;
-  max-height: 300px;
-  object-fit: contain;
-  border-radius: 10px;
-}
-
-/* Área de detalhes */
-.detalhe-entrega {
+  gap: 18px;
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
   padding: 35px;
   background: #fff;
+  border: 1px solid #eeeae4;
   border-radius: 14px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
 }
 
-/* Título */
 .detalhe-entrega h2 {
   margin: 5px 0;
   color: #202b40;
   font-size: 26px;
 }
 
-/* Informações */
 .detalhe-entrega p {
   margin: 0;
   color: #555;
@@ -209,26 +196,6 @@
   color: #202b40;
 }
 
-/* Botões */
-.detalhe-entrega button,
-.botao-foto {
-  width: fit-content;
-  padding: 12px 20px;
-  border: none;
-  border-radius: 8px;
-  background: #252a2d;
-  color: #fff;
-  font-size: 14px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.detalhe-entrega button:hover,
-.botao-foto:hover {
-  background: #b87543;
-}
-
-/* Botão voltar */
 .detalhe-entrega > button:first-child {
   align-self: flex-start;
   background: #f5f1ec;
@@ -239,14 +206,19 @@
   background: #e9dfd5;
 }
 
-/* Área da foto */
+/* ============================= */
+/* FOTOS */
+/* ============================= */
+
 .campo-foto {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 14px;
+  margin-top: 10px;
   padding: 22px;
   background: #f5f3ef;
+  border: 1px solid #eee9e0;
   border-radius: 12px;
 }
 
@@ -260,6 +232,11 @@
   color: #777;
 }
 
+.campo-foto input[type="file"],
+.campo-nova-entrega input[type="file"] {
+  display: none;
+}
+
 .foto-entrega {
   width: 100%;
   max-width: 400px;
@@ -268,28 +245,250 @@
   border-radius: 10px;
 }
 
-/* Botão adicionar foto */
 .botao-foto {
   display: inline-block;
+  width: fit-content;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #252a2d;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
   box-sizing: border-box;
 }
 
-/* Responsividade */
+.botao-foto:hover {
+  background: #b87543;
+}
+
+/* ============================= */
+/* DESCRIÇÃO DO ESTADO */
+/* ============================= */
+
+.campo-descricao-estado {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 22px;
+  background: #f5f3ef;
+  border: 1px solid #eee9e0;
+  border-radius: 12px;
+}
+
+.campo-descricao-estado h3 {
+  margin: 0;
+  color: #202b40;
+  font-size: 18px;
+}
+
+.campo-descricao-estado textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 13px;
+  border: 1px solid #ddd6cc;
+  border-radius: 8px;
+  background: #fff;
+  color: #292929;
+  font: inherit;
+  resize: vertical;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.campo-descricao-estado textarea:focus {
+  border-color: #b87543;
+  box-shadow: 0 0 0 3px rgba(184, 117, 67, 0.10);
+}
+
+/* ============================= */
+/* BOTÕES DOS DETALHES */
+/* ============================= */
+
+.detalhe-entrega button {
+  width: fit-content;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #252a2d;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.detalhe-entrega button:hover {
+  background: #b87543;
+}
+
+/* ============================= */
+/* CADASTRO DE ENTREGA */
+/* ============================= */
+
+.nova-entrega {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 35px;
+  background: #fff;
+  border: 1px solid #eeeae4;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+}
+
+.nova-entrega h2 {
+  margin: 0;
+  color: #202b40;
+  font-size: 26px;
+}
+
+.nova-entrega > p {
+  margin: -10px 0 5px;
+  color: #777;
+  font-size: 14px;
+}
+
+.nova-entrega > button:first-child {
+  align-self: flex-start;
+  padding: 10px 17px;
+  border: none;
+  border-radius: 8px;
+  background: #f5f1ec;
+  color: #202b40;
+  cursor: pointer;
+}
+
+.nova-entrega > button:first-child:hover {
+  background: #e9dfd5;
+}
+
+.campo-nova-entrega {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background: #f8f7f4;
+  border: 1px solid #eee9e0;
+  border-radius: 12px;
+}
+
+.campo-nova-entrega label,
+.campo-nova-entrega h3 {
+  margin: 0;
+  color: #202b40;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.campo-nova-entrega p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.campo-nova-entrega textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 14px;
+  border: 1px solid #ddd6cc;
+  border-radius: 8px;
+  background: #fff;
+  color: #292929;
+  font: inherit;
+  resize: vertical;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.campo-nova-entrega textarea:focus {
+  border-color: #b87543;
+  box-shadow: 0 0 0 3px rgba(184, 117, 67, 0.10);
+}
+
+.nova-entrega > button:last-child {
+  align-self: flex-start;
+  padding: 13px 23px;
+  border: none;
+  border-radius: 8px;
+  background: #252a2d;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.nova-entrega > button:last-child:hover {
+  background: #b87543;
+}
+
+/* ============================= */
+/* RESPONSIVIDADE */
+/* ============================= */
+
 @media (max-width: 600px) {
-  .detalhe-entrega {
-    padding: 22px 16px;
+
+  .portaria-container,
+  .conteudo-entregas {
+    padding: 16px;
   }
 
-  .detalhe-entrega h2 {
-    font-size: 22px;
-  }
-
-  .campo-foto {
+  .entrega-card {
     padding: 17px;
   }
 
+  .entrega-cabecalho {
+    align-items: flex-start;
+  }
+
+  .filtros-entregas {
+    gap: 7px;
+  }
+
+  .detalhe-entrega,
+  .nova-entrega {
+    padding: 22px 16px;
+  }
+
+  .detalhe-entrega h2,
+  .nova-entrega h2 {
+    font-size: 22px;
+  }
+
+  .campo-foto,
+  .campo-descricao-estado,
+  .campo-nova-entrega {
+    padding: 16px;
+  }
+
+  .foto-entrega {
+    max-width: 100%;
+  }
+
   .detalhe-entrega button,
+  .nova-entrega > button:last-child,
   .botao-foto {
     max-width: 100%;
   }
+}
+
+/* Corrigir cor do texto do botão de imagem */
+.campo-nova-entrega .botao-foto {
+  color: #fff !important;
+  background: #252a2d;
+}
+
+.campo-nova-entrega .botao-foto:hover {
+  color: #fff !important;
+  background: #b87543;
+}
+
+/* Garantir texto branco nos botões */
+.nova-entrega > button {
+  color: #fff;
 }

@@ -1,6 +1,9 @@
 @if (telaEntrega === 'lista') {
 
 <div class="conteudo-entregas">
+  @if (perfil === 'morador' || perfil === 'sindico') {
+    <button class="botao-adicionar-entrega" type="button" (click)="abrirNovaEntrega()" aria-label="Cadastrar entrega">+</button>
+  }
 
   <div class="filtros-entregas">
 
@@ -73,31 +76,19 @@
 
     <p><strong>Morador:</strong> {{entregaSelecionada.morador}}</p>
     <p><strong>Descricao:</strong> {{entregaSelecionada.descricao}}</p>
-<div class="campo-foto">
 
-  <h3>Foto da encomenda</h3>
+    <div class="campo-foto">
 
-  @if (entregaSelecionada.foto) {
+  <h3>Comprovante do pedido</h3>
+
+  @if (entregaSelecionada.fotoPedido) {
     <img
-      [src]="entregaSelecionada.foto"
-      alt="Foto da encomenda"
+      [src]="entregaSelecionada.fotoPedido"
+      alt="Comprovante do pedido"
       class="foto-entrega"
     >
   } @else {
-    <p>Nenhuma foto adicionada.</p>
-  }
-
-  @if (podeEditarEntrega()) {
-    <label for="fotoEntrega" class="botao-foto">
-      Adicionar foto
-    </label>
-
-    <input
-      type="file"
-      id="fotoEntrega"
-      accept="image/*"
-      (change)="adicionarFoto($event)"
-    >
+    <p>Nenhum comprovante enviado.</p>
   }
 
 </div>
@@ -135,4 +126,65 @@
   </button>
 }
 </div>
+
+}
+@if (telaEntrega === 'novo') {
+
+  <div class="nova-entrega">
+
+    <button type="button" (click)="voltarLista()">
+      Voltar
+    </button>
+
+    <h2>Cadastrar entrega</h2>
+
+    <p>Registre uma encomenda que você está aguardando.</p>
+
+    <div class="campo-nova-entrega">
+
+      <label for="descricaoEntrega">Descrição da encomenda</label>
+
+      <textarea
+        id="descricaoEntrega"
+        [(ngModel)]="novaDescricao"
+        placeholder="Ex: Pedido de uma compra realizada pela internet..."
+      ></textarea>
+
+    </div>
+
+    <div class="campo-nova-entrega">
+
+      <h3>Comprovante do pedido</h3>
+
+      <p>Anexe um print ou uma foto do pedido realizado.</p>
+
+      <label for="fotoPedido" class="botao-foto">
+        Selecionar imagem
+      </label>
+
+      <input
+        type="file"
+        id="fotoPedido"
+        accept="image/*"
+        (change)="adicionarFotoPedido($event)"
+      >
+
+      @if (fotoPedido) {
+        <img
+          [src]="fotoPedido"
+          alt="Comprovante do pedido"
+          class="foto-entrega"
+        >
+      }
+
+    </div>
+
+    <button
+      type="button"
+      (click)="cadastrarEntrega()">
+      Cadastrar entrega
+    </button>
+
+  </div>
+
 }

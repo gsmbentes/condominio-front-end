@@ -1,14 +1,39 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@300;400;600;700&display=swap');
 
 :root {
+  /* Cores principais */
   --cor-fundo: #262A2E;
   --cor-primaria: #c8956c;
   --cor-texto: #f8fafc;
+
+  /* Cartões e conteúdos */
   --cor-card: #ffffff;
   --cor-card-escuro: #1e293b;
   --cor-input: #f5f0eb;
+
+  /* Textos em áreas claras */
+  --cor-texto-escuro: #292929;
+  --cor-texto-secundario: #726e67;
+
+  /* Bordas e efeitos */
+  --cor-borda: #e1ddd5;
+  --cor-sombra: rgba(46, 42, 35, 0.07);
+
+  /* Botões */
+  --cor-botao: #262A2E;
+  --cor-botao-texto: #ffffff;
+  --cor-botao-hover: #c8956c;
+
+  /* Fonte */
+  --fonte-principal: 'Zilla Slab', sans-serif;
+
+  /* Arredondamentos */
+  --raio-card: 14px;
+  --raio-botao: 8px;
+  --raio-input: 8px;
 }
+
+/* Configuração geral */
 
 * {
   margin: 0;
@@ -16,13 +41,18 @@
   box-sizing: border-box;
 }
 
+html {
+  min-height: 100%;
+}
 
 body {
-  font-family: 'Zilla Slab', sans-serif;
+  font-family: var(--fonte-principal);
   background-color: var(--cor-fundo);
   color: var(--cor-texto);
   min-height: 100vh;
 }
+
+/* Estrutura das páginas */
 
 .page-header {
   padding: 1.5rem;

@@ -1,9 +1,11 @@
 import { Component,inject,Input } from '@angular/core';
 import { CondominioStore,Entrega } from '../condominio.store';
+import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-portaria',
   styleUrl: './portaria.css',
   templateUrl: './portaria.html',
+  imports: [FormsModule],
 })
 export class Portaria {
 
@@ -16,7 +18,9 @@ export class Portaria {
 
   entregaSelecionada: Entrega | null = null;
 
-  telaEntrega = 'lista';
+  telaEntrega: 'lista' | 'detalhe' | 'novo' = 'lista';
+  novaDescricao = '';
+  fotoPedido = '';
 
   get moradoresComEntrega(): string[] {
     return [...new Set(this.entregas.map(entrega => entrega.morador))]
@@ -112,10 +116,46 @@ salvarDescricaoEstado(descricao: string) {
   this.entregaSelecionada.descricaoEstado = descricao.trim();
 }
 
-ngOnInit() {
-  console.log('Perfil:', this.perfil);
-  console.log('Usuário logado:', this.usuarioLogado);
-  console.log('Entregas:', this.entregas);
-  console.log('Entregas do morador:', this.entregasDoMorador());
+abrirNovaEntrega() {
+  this.entregaSelecionada = null;
+  this.telaEntrega = 'novo';
+}
+
+adicionarFotoPedido(event: Event) {
+  const input = event.target as HTMLInputElement;
+
+  if (!input.files || !input.files[0]) return;
+
+  const arquivo = input.files[0];
+
+  if (!arquivo.type.startsWith('image/')) return;
+
+  const leitor = new FileReader();
+
+  leitor.onload = () => {
+    this.fotoPedido = leitor.result as string;
+  };
+
+  leitor.readAsDataURL(arquivo);
+}
+
+cadastrarEntrega() {
+  if (this.perfil !== 'morador' && this.perfil !== 'sindico') return;
+
+  if (!this.novaDescricao.trim() || !this.usuarioLogado) return;
+
+  const entrega = this.store.criarEntrega(
+    this.usuarioLogado,
+    this.novaDescricao.trim(),
+    '',
+    this.usuarioLogado
+  );
+
+  entrega.fotoPedido = this.fotoPedido;
+
+  this.novaDescricao = '';
+  this.fotoPedido = '';
+
+  this.telaEntrega = 'lista';
 }
 }
