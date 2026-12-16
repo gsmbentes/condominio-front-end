@@ -105,4 +105,10 @@ entregasDoMorador(): Entrega[] {
   );
 }
 
+
+salvarDescricaoEstado(descricao: string) {
+  if (this.perfil !== 'portaria' || !this.entregaSelecionada) return;
+
+  this.entregaSelecionada.descricaoEstado = descricao.trim();
+}
 }

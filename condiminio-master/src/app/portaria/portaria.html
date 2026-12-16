@@ -73,43 +73,66 @@
 
     <p><strong>Morador:</strong> {{entregaSelecionada.morador}}</p>
     <p><strong>Descricao:</strong> {{entregaSelecionada.descricao}}</p>
-    <div class="campo-foto">
+<div class="campo-foto">
 
   <h3>Foto da encomenda</h3>
 
   @if (entregaSelecionada.foto) {
-
     <img
       [src]="entregaSelecionada.foto"
       alt="Foto da encomenda"
       class="foto-entrega"
     >
-
   } @else {
-
     <p>Nenhuma foto adicionada.</p>
-
   }
 
   @if (podeEditarEntrega()) {
-    <label for="fotoEntrega"  class="botao-foto">
+    <label for="fotoEntrega" class="botao-foto">
       Adicionar foto
     </label>
-    <input type="file"  id="fotoEntrega" accept="image/*" (change)="adicionarFoto($event)">
+
+    <input
+      type="file"
+      id="fotoEntrega"
+      accept="image/*"
+      (change)="adicionarFoto($event)"
+    >
   }
+
 </div>
-    <p><strong>Status:</strong> {{textoStatusEntrega(entregaSelecionada)}}</p>
 
-    @if (entregaSelecionada.foto) {
-      <img src="entregaSelecionada.foto" alt="foto da Entrega">
-    }
+<div class="campo-descricao-estado">
 
-    @if (entregaSelecionada.status !== 'feito') {
-      @if (podeEditarEntrega()) {
-        <button (click)="marcarComoFeito(entregaSelecionada!)">
-          Marcar como feito
-        </button>
-      }
-    }
-  </div>
+  <h3>Estado da encomenda</h3>
+
+  @if (podeEditarEntrega()) {
+    <textarea
+      #descricaoEstado
+      placeholder="Descreva o estado em que a encomenda chegou..."
+      [value]="entregaSelecionada.descricaoEstado || ''"
+    ></textarea>
+
+    <button (click)="salvarDescricaoEstado(descricaoEstado.value)">
+      Salvar descrição
+    </button>
+
+  } @else {
+    <p>
+      {{ entregaSelecionada.descricaoEstado || 'A Portaria ainda não informou o estado da encomenda.' }}
+    </p>
+  }
+
+</div>
+<p>
+  <strong>Status:</strong>
+  {{ textoStatusEntrega(entregaSelecionada) }}
+</p>
+
+@if (entregaSelecionada.status !== 'feito' && podeEditarEntrega()) {
+  <button (click)="marcarComoFeito(entregaSelecionada)">
+    Marcar como feito
+  </button>
+}
+</div>
 }
