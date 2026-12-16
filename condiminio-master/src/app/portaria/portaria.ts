@@ -45,7 +45,7 @@ export class Portaria {
     this.telaEntrega = 'detalhe';
   }
 
-  get entregasDoMorador(): Entrega[] {
+  get entregasDoMoradorSelecionado(): Entrega[] {
     if (!this.moradorSelecionado) return [];
 
     return this.entregas.filter(entrega => entrega.morador === this.moradorSelecionado);
@@ -96,5 +96,10 @@ podeEditarEntrega(): boolean {
   return this.perfil === 'portaria';
 }
 
+entregasDoMorador(): Entrega[] {
+  return this.entregas.filter(
+    entrega => entrega.criadoPor === this.usuarioLogado
+  );
+}
 
 }
