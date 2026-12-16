@@ -662,7 +662,7 @@ button.botao-secundario:hover {
   align-items: center;
   gap: 6px;
   width: auto;
-  margin: 0 0 18px;
+  margin: 0 10px 18px 0;
   padding: 8px 11px;
   border: 1px solid #d5d0c7;
   border-radius: 8px;
@@ -1273,5 +1273,125 @@ button.botao-secundario:hover {
 
   .navegacao-novo {
     padding: 10px 0 0;
+  }
+}
+
+/* =====================================================
+   PADRONIZAÇÃO VISUAL FINAL — VERITAS
+   Mantém os layouts e comportamentos existentes.
+===================================================== */
+
+/* Botões principais */
+.botao-criar,
+.salvar-status {
+  background: var(--cor-fundo) !important;
+  color: var(--cor-texto) !important;
+  border: 1px solid var(--cor-fundo);
+  border-radius: var(--raio-botao, 8px);
+  font-weight: 700;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.botao-criar:hover,
+.salvar-status:hover {
+  background: var(--cor-primaria) !important;
+  border-color: var(--cor-primaria);
+  color: #fff !important;
+}
+
+/* Botões secundários: voltar e cancelar */
+button.botao-secundario,
+.cabecalho-chamados .botao-secundario,
+.navegacao-novo .botao-secundario {
+  background: #fff !important;
+  color: var(--cor-texto-escuro, #292929) !important;
+  border: 1px solid var(--cor-borda, #e1ddd5);
+  border-radius: var(--raio-botao, 8px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+button.botao-secundario:hover,
+.cabecalho-chamados .botao-secundario:hover,
+.navegacao-novo .botao-secundario:hover {
+  background: var(--cor-input) !important;
+  border-color: var(--cor-primaria);
+  color: var(--cor-texto-escuro, #292929) !important;
+}
+
+/* Botão flutuante + */
+button.botao-flutuante {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 58px !important;
+  min-width: 58px !important;
+  height: 58px !important;
+  min-height: 58px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: var(--cor-fundo) !important;
+  color: #fff !important;
+  font-size: 32px;
+  line-height: 1;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+button.botao-flutuante:hover {
+  background: var(--cor-primaria) !important;
+  color: #fff !important;
+  transform: scale(1.05);
+}
+
+/* Ações com significado próprio continuam coloridas */
+button.botao-sucesso {
+  background: #557762;
+  color: #fff;
+}
+
+button.botao-sucesso:hover {
+  background: #42634f;
+  color: #fff;
+}
+
+button.botao-perigo {
+  background: #b23d32;
+  color: #fff;
+}
+
+button.botao-perigo:hover {
+  background: #922f27;
+  color: #fff;
+}
+
+/* Campos de formulário */
+.formulario-chamado input:focus,
+.formulario-chamado textarea:focus,
+.textarea-editar-descricao:focus {
+  outline: 3px solid rgba(200, 149, 108, 0.2);
+  border-color: var(--cor-primaria);
+}
+
+/* Ajustes responsivos dos botões */
+@media (max-width: 600px) {
+  button.botao-flutuante {
+    width: 58px !important;
+    min-width: 58px !important;
+    height: 58px !important;
+    min-height: 58px;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .cabecalho-chamados .botao-secundario {
+    width: auto;
+    margin: 0;
+  }
+
+  .botao-criar {
+    width: 100%;
   }
 }
