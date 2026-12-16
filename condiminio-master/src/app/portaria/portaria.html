@@ -91,17 +91,12 @@
 
   }
 
-  <label for="fotoEntrega" class="botao-foto">
-    Adicionar foto
-  </label>
-
-  <input
-    type="file"
-    id="fotoEntrega"
-    accept="image/*"
-    (change)="adicionarFoto($event)"
-  >
-
+  @if (podeEditarEntrega()) {
+    <label for="fotoEntrega"  class="botao-foto">
+      Adicionar foto
+    </label>
+    <input type="file"  id="fotoEntrega" accept="image/*" (change)="adicionarFoto($event)">
+  }
 </div>
     <p><strong>Status:</strong> {{textoStatusEntrega(entregaSelecionada)}}</p>
 

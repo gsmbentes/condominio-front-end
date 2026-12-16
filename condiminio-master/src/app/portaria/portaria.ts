@@ -57,11 +57,14 @@ voltarLista() {
 }
 
 get entregasFiltradas(): Entrega[] {
-  if (this.filtroEntrega === 'todos') {
-    return this.entregas;
-  }
+  const entregasBase = this.perfil === 'morador'
+  ? this.entregasDoMorador()
+  : this.entregas;
 
-  return this.entregas.filter(
+  if (this.filtroEntrega === 'todos') {
+    return entregasBase;
+  }
+  return entregasBase.filter(
     entrega => entrega.status === this.filtroEntrega
   );
 }
