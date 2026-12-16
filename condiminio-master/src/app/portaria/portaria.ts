@@ -111,4 +111,11 @@ salvarDescricaoEstado(descricao: string) {
 
   this.entregaSelecionada.descricaoEstado = descricao.trim();
 }
+
+ngOnInit() {
+  console.log('Perfil:', this.perfil);
+  console.log('Usuário logado:', this.usuarioLogado);
+  console.log('Entregas:', this.entregas);
+  console.log('Entregas do morador:', this.entregasDoMorador());
+}
 }

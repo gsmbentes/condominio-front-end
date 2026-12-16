@@ -375,9 +375,11 @@
 
 <!-- PORTARIA -->
 @if (telaAtual === 'portaria') {
-  <app-portaria></app-portaria>
+  <app-portaria
+    [perfil]="perfil_selecionado"
+    [usuarioLogado]="usuarioLogado">
+  </app-portaria>
 }
-
 
 
 
