@@ -14,8 +14,8 @@
           <label class="campo campo-largo" for="local-assembleia">Local ou link<input id="local-assembleia" #local maxlength="120" placeholder="Ex.: Salão de festas ou link da chamada" /></label>
           <label class="campo campo-largo" for="pauta-assembleia">Pauta<textarea id="pauta-assembleia" #pauta rows="4" placeholder="Liste os assuntos que serão discutidos"></textarea></label>
         </div>
-        @if (mensagemErro) { <p class="aviso erro" role="alert">{{ mensagemErro }}</p> }
-        @if (mensagemSucesso) { <p class="aviso sucesso" role="status">{{ mensagemSucesso }}</p> }
+        @if (mensagemErroAssembleia) {<p class="aviso erro" role="alert">{{ mensagemErroAssembleia }}</p>}
+       @if (mensagemSucessoAssembleia) {<p class="aviso sucesso" role="status">{{ mensagemSucessoAssembleia }}</p>}
         <button class="botao-agendar" type="button" (click)="criar(titulo.value, data.value, horario.value, local.value, pauta.value)">Agendar assembleia</button>
       </section>
     }
@@ -67,8 +67,9 @@
           <label class="campo campo-largo" for="descricao-projeto">Descrição<textarea id="descricao-projeto" #descricaoProjeto rows="4" placeholder="Explique os detalhes da proposta"></textarea></label>
           <label class="campo campo-largo" for="preco-projeto">Média de preço estimada (R$)<input id="preco-projeto" #precoProjeto type="number" min="0.01" step="0.01" placeholder="Ex.: 18450,00" /></label>
         </div>
-        @if (mensagemErro) { <p class="aviso erro" role="alert">{{ mensagemErro }}</p> }
-        @if (mensagemSucesso) { <p class="aviso sucesso" role="status">{{ mensagemSucesso }}</p> }
+       @if (mensagemErroProjeto) {<p class="aviso erro" role="alert">{{ mensagemErroProjeto }}</p>}
+
+     @if (mensagemSucessoProjeto) {<p class="aviso sucesso" role="status">{{ mensagemSucessoProjeto }}</p>}
         <button class="botao-agendar" type="button" (click)="enviarProjeto(tituloProjeto, descricaoProjeto, precoProjeto)">Adicionar projeto</button>
       </section>
     }
