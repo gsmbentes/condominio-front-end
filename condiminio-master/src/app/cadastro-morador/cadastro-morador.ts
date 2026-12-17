@@ -45,14 +45,15 @@ export class CadastroMorador {
       this.cadastroConcluido = '';
       return;
     }
+    const codigoNormalizado = codigo.trim().toUpperCase();
 
-    if (!/^MOR-\d{3}$/i.test(codigo.trim())) {
-      this.erroCadastro = 'Use o código no formato MOR-001.';
+    if (!/^[A-Z]+-\d+$/.test(codigoNormalizado)) {
+      this.erroCadastro = 'Use o código no formato BLOCO-APARTAMENTO. Exemplo: A-106.';
       this.cadastroConcluido = '';
       return;
     }
 
-    if (!this.store.codigoExiste(codigo)) {
+    if (!this.store.codigoExiste(codigoNormalizado)) {
       this.erroCadastro = 'Código de acesso inválido ou ainda não liberado pelo síndico.';
       this.cadastroConcluido = '';
       return;

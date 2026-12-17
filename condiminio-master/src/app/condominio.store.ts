@@ -107,7 +107,7 @@ export class CondominioStore {
     status: 'nãoFeito'
   }
 ];
-  private proximoCodigo = 1;
+  
   private proximoChamadoId = 4;
   private proximaAssembleiaId = 1;
   private proximoProjetoId = 1;
@@ -197,26 +197,40 @@ export class CondominioStore {
   return true;
 }
 
-  
   cadastrarMorador(bloco: string, apartamento: string): Morador {
-    const apartamentoJaCadastrado = this.moradores.some(
-      (morador) =>
-        morador.bloco.toLocaleLowerCase() === bloco.toLocaleLowerCase() &&
-        morador.apartamento.toLocaleLowerCase() === apartamento.toLocaleLowerCase(),
-    );
+    const blocoNormalizado = bloco.trim().toUpperCase();
+    const apartamentoNormalizado = apartamento.trim();
 
-    if (apartamentoJaCadastrado) {
-      throw new Error('Já existe um morador cadastrado neste bloco e apartamento.');
-    }
+    const apartamentoJaCadastrado = this.moradores.some((morador) => 
+    morador.bloco.trim().toUpperCase() === blocoNormalizado &&
+    morador.apartamento.trim() === apartamentoNormalizado,
+  );
 
-    const codigo = `MOR-${String(this.proximoCodigo++).padStart(3, '0')}`;
-    const morador = { nome: 'Cadastro pendente', bloco, apartamento, codigo };
-    this.moradores.push(morador);
-    return morador;
+  if (apartamentoJaCadastrado) {
+    throw new Error('Já existe um morador neste bloco e apartamento')
   }
 
+  const codigo = `${blocoNormalizado}-${apartamentoNormalizado}`;
+
+  const morador: Morador = {
+    nome: 'Cadastro pendente',
+    bloco: blocoNormalizado,
+    apartamento: apartamentoNormalizado,
+    codigo
+  };
+
+  this.moradores.push(morador);
+  return morador;
+
+  }
+  
+
   codigoExiste(codigo: string): boolean {
-    return this.moradores.some((morador) => morador.codigo === codigo.trim().toUpperCase());
+  const codigoNormalizado = codigo.trim().toUpperCase();
+
+  return this.moradores.some(
+    (morador) => morador.codigo.trim().toUpperCase() === codigoNormalizado
+  );
   }
 
   removerMorador(morador: Morador): boolean {
