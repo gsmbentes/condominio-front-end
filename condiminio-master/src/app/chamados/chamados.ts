@@ -109,6 +109,7 @@ export class Chamados {
   }
 
   chamadosFiltradosDoSindico() {
+    this.store.removerChamadosExpirados(this.prazoExpiracao);
     if (this.filtroSindico === 'aberto') {
       return this.chamados.filter((chamado) => chamado.status === 'aberto');
     }
@@ -263,6 +264,7 @@ export class Chamados {
   }
 
   chamadosDoMorador() {
+    this.store.removerChamadosExpirados(this.prazoExpiracao);
     return this.chamados.filter((chamado) => chamado.criadoPor === this.usuarioLogado);
   }
   quantidadeAbertosDoMorador() {
@@ -289,21 +291,16 @@ export class Chamados {
   }
 
   calculoExpiracao(chamado: Chamado): number | null {
-  if (chamado.status !== 'resolvido' || !chamado.dataConclusao) return null;
+  if (chamado.status !== 'resolvido') return null;
+  chamado.dataConclusao ??= new Date().toISOString();
 
   const dataConclusao = new Date(chamado.dataConclusao);
 
   if (Number.isNaN(dataConclusao.getTime())) return null;
 
-  const tempoPassado = Date.now() - dataConclusao.getTime();
-
-  const diasPassados = Math.floor(
-    tempoPassado / (1000 * 60 * 60 * 24)
-  );
-
-  const diasRestantes = this.prazoExpiracao - diasPassados;
-
-  return Math.max(0, diasRestantes);
+  const prazoMs = this.prazoExpiracao * 24 * 60 * 60 * 1000;
+  const tempoRestante = prazoMs - (Date.now() - dataConclusao.getTime());
+  return Math.max(0, Math.ceil(tempoRestante / (24 * 60 * 60 * 1000)));
 }
 
 }

@@ -36,6 +36,7 @@ export class Portaria {
     if (this.perfil !== 'portaria') return;
 
     entrega.status = 'feito';
+    entrega.dataConclusao = new Date().toISOString();
   }
 
   textoStatusEntrega(entrega: Entrega) {
@@ -61,6 +62,7 @@ voltarLista() {
 }
 
 get entregasFiltradas(): Entrega[] {
+  this.store.removerEntregasExpiradas();
   const entregasBase = this.perfil === 'morador'
   ? this.entregasDoMorador()
   : this.entregas;
@@ -71,6 +73,15 @@ get entregasFiltradas(): Entrega[] {
   return entregasBase.filter(
     entrega => entrega.status === this.filtroEntrega
   );
+}
+
+diasParaExpirar(entrega: Entrega): number | null {
+  if (entrega.status !== 'feito') return null;
+  entrega.dataConclusao ??= new Date().toISOString();
+  const dataConclusao = new Date(entrega.dataConclusao).getTime();
+  if (!Number.isFinite(dataConclusao)) return null;
+  const prazoMs = 30 * 24 * 60 * 60 * 1000;
+  return Math.max(0, Math.ceil((prazoMs - (Date.now() - dataConclusao)) / (24 * 60 * 60 * 1000)));
 }
 
 filtrarEntregas(filtro: 'todos' | 'feito' | 'nãoFeito') {

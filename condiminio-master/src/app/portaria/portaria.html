@@ -48,6 +48,13 @@
 
         <p>{{ entrega.descricao }}</p>
 
+        @if (diasParaExpirar(entrega) !== null) {
+          <p class="aviso-expiracao">
+            <span class="aviso-icone" aria-hidden="true">!</span>
+            <span>Esta análise será excluída em {{ diasParaExpirar(entrega) }} {{ diasParaExpirar(entrega) === 1 ? 'dia' : 'dias' }}.</span>
+          </p>
+        }
+
         <button (click)="selecionarEntrega(entrega)">
           Ver detalhes
         </button>

@@ -1425,3 +1425,28 @@ button.botao-perigo:hover {
   color: var(--cor-card-escuro);
   font-size: 14px;
 }
+
+.aviso-expiracao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  color: #765300;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.aviso-icone {
+  display: inline-grid;
+  width: 22px;
+  height: 21px;
+  flex: 0 0 auto;
+  place-items: center;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: #f4c542;
+  color: #29230f;
+  font-size: 13px;
+  font-weight: 900;
+  padding-top: 4px;
+  box-sizing: border-box;
+}

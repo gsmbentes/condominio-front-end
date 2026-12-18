@@ -41,6 +41,7 @@ export type Entrega = {
   descricaoEstado?: string;
   criadoPor: string;
   status: 'feito' | 'nãoFeito';
+  dataConclusao?: string;
 }
 
 export type VotoProjeto = { morador: string; voto: 'favor' | 'contra' };
@@ -267,6 +268,28 @@ atualizarStatusEntrega(id:number,status: Entrega['status']): void {
 
   if (entrega) {
     entrega.status = status;
+  }
+}
+
+removerChamadosExpirados(prazoDias = 30): void {
+  const limite = prazoDias * 24 * 60 * 60 * 1000;
+  const agora = Date.now();
+  for (let indice = this.chamados.length - 1; indice >= 0; indice--) {
+    const chamado = this.chamados[indice];
+    if (chamado?.status !== 'resolvido' || !chamado.dataConclusao) continue;
+    const concluidoEm = new Date(chamado.dataConclusao).getTime();
+    if (Number.isFinite(concluidoEm) && agora - concluidoEm >= limite) this.chamados.splice(indice, 1);
+  }
+}
+
+removerEntregasExpiradas(prazoDias = 30): void {
+  const limite = prazoDias * 24 * 60 * 60 * 1000;
+  const agora = Date.now();
+  for (let indice = this.entregas.length - 1; indice >= 0; indice--) {
+    const entrega = this.entregas[indice];
+    if (entrega?.status !== 'feito' || !entrega.dataConclusao) continue;
+    const concluidoEm = new Date(entrega.dataConclusao).getTime();
+    if (Number.isFinite(concluidoEm) && agora - concluidoEm >= limite) this.entregas.splice(indice, 1);
   }
 }
 }

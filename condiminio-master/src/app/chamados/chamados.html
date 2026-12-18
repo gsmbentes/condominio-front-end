@@ -44,6 +44,12 @@
           <p class="solicitante-chamado">{{ chamado.criadoPor }}</p>
         }
         <p class="meta-chamado">#{{ chamado.id }} · {{ chamado.categoria }}</p>
+        @if (calculoExpiracao(chamado) !== null) {
+          <p class="aviso-expiracao">
+            <span class="aviso-icone" aria-hidden="true">!</span>
+            <span>Este chamado será excluído em {{ calculoExpiracao(chamado) }} {{ calculoExpiracao(chamado) === 1 ? 'dia' : 'dias' }}.</span>
+          </p>
+        }
       </article>
     }
   </section>
@@ -117,6 +123,13 @@
         <p><span>Categoria</span><strong>{{ chamadoSelecionado.categoria }}</strong></p>
         <p><span>Status atual</span><strong>{{ textoStatus(chamadoSelecionado) }}</strong></p>
       </section>
+
+      @if (calculoExpiracao(chamadoSelecionado) !== null) {
+        <p class="aviso-expiracao">
+          <span class="aviso-icone" aria-hidden="true">!</span>
+          <span>Este chamado será excluído em {{ calculoExpiracao(chamadoSelecionado) }} {{ calculoExpiracao(chamadoSelecionado) === 1 ? 'dia' : 'dias' }}.</span>
+        </p>
+      }
 
       <label class="titulo-editar-descricao" for="descricao-morador">Descrição</label>
       <textarea
