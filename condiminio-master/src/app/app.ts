@@ -112,11 +112,4 @@ export class App {
     return this.store.chamados.filter((chamado) => chamado.status === 'resolvido').length;
   }
   
-  abrirEntregas() {
-    this.telaAtual = 'entregas';
-  }
-  
-  abrirDocumentos() {
-    this.telaAtual = 'documentos';
-  }
 }

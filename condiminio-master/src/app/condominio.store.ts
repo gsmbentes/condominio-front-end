@@ -1,5 +1,4 @@
-import { Injectable, StreamingResourceOptions } from '@angular/core';
-import { Moradores } from './moradores/moradores';
+import { Injectable } from '@angular/core';
 
 export type Morador = {
   nome: string;
@@ -261,14 +260,6 @@ criarEntrega(morador: string, descricao: string, foto: string,criadoPor: string)
   this.entregas.unshift(entrega);
 
   return entrega;
-}
-
-atualizarStatusEntrega(id:number,status: Entrega['status']): void {
-  const entrega = this.entregas.find(item => item.id === id);
-
-  if (entrega) {
-    entrega.status = status;
-  }
 }
 
 removerChamadosExpirados(prazoDias = 30): void {

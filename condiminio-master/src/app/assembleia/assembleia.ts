@@ -312,7 +312,4 @@ export class Assembleia {
     this.assembleiaParaExcluir = null;
   }
 
-  testarClique(): void {
-    alert('O Angular reconheceu o clique!');
-  }
 }

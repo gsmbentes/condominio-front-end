@@ -10,7 +10,6 @@ import { FormsModule } from '@angular/forms';
 export class Portaria {
 
   filtroEntrega: 'todos' | 'feito' | 'nãoFeito' = 'todos';
-  moradorSelecionado: string | null = null;
   private readonly store = inject(CondominioStore);
   entregas = this.store.entregas;
   @Input() perfil = '';
@@ -22,11 +21,6 @@ export class Portaria {
   novaDescricao = '';
   fotoPedido = '';
 
-  get moradoresComEntrega(): string[] {
-    return [...new Set(this.entregas.map(entrega => entrega.morador))]
-  } 
- 
- 
   selecionarEntrega(entrega: Entrega) {
     this.entregaSelecionada = entrega;
     this.telaEntrega = 'detalhe';
@@ -45,17 +39,6 @@ export class Portaria {
     return 'Não feito';
   }
 
-  selecionarMorador(morador:string) {
-    this.moradorSelecionado = morador;
-    this.telaEntrega = 'detalhe';
-  }
-
-  get entregasDoMoradorSelecionado(): Entrega[] {
-    if (!this.moradorSelecionado) return [];
-
-    return this.entregas.filter(entrega => entrega.morador === this.moradorSelecionado);
-  }
-  
 voltarLista() {
   this.entregaSelecionada = null;
   this.telaEntrega = 'lista';

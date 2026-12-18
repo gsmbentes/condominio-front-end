@@ -506,16 +506,6 @@
 
 .modal-exclusao p strong { color: #b23d32; }
 
-.acoes-modal-exclusao {
-  display: flex;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 24px;
-  padding-top: 18px;
-  border-top: 1px solid var(--cor-borda);
-}
-
 /* Botões do modal */
 .botao-cancelar-exclusao,
 .botao-confirmar-exclusao {
@@ -608,10 +598,6 @@
 
 @media (max-width: 480px) {
   .modal-exclusao { padding: 22px; }
-
-  .acoes-modal-exclusao {
-    flex-direction: column-reverse;
-  }
 
   .botao-cancelar-exclusao,
   .botao-confirmar-exclusao {

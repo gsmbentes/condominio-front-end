@@ -54,8 +54,7 @@ p.font {
   letter-spacing: -0.03em;
 }
 
-.cartao-acesso > p,
-.texto-perfil {
+.cartao-acesso > p {
   color: var(--cor-card-escuro);
   font-size: 14px;
   line-height: 1.5;
@@ -249,10 +248,6 @@ p.font {
 .dourado {
   color: #D4AF37;
   cursor: pointer;
-}
-
-.dourado2 {
-  color: #D4AF37;
 }
 
 /* ==============================
