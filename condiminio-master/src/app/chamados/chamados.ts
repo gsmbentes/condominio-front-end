@@ -12,6 +12,9 @@ import { Chamado, CondominioStore } from '../condominio.store';
   templateUrl: './chamados.html',
 })
 export class Chamados {
+  fotoSelecionada = '';
+  imagemPreview = '';
+  readonly prazoExpiracao = 30;
   private readonly store = inject(CondominioStore);
   mensagemSucesso = '';
   mensagemErro = '';
@@ -24,7 +27,6 @@ export class Chamados {
   chamadoSelecionado: Chamado | null = null;
   telaChamados = 'lista';
   categoriaSelecionada = 'Manutenção';
-  fotoSelecionada = '';
   filtroSindico = 'todos';
   statusSelecionadoSindico: Chamado['status'] = 'aberto';
   readonly categorias = ['Manutenção', 'Barulho', 'Segurança', 'Limpeza', 'Portaria', 'Outro'];
@@ -68,12 +70,14 @@ export class Chamados {
     this.categoriaSelecionada,
     gravidade,
     this.usuarioLogado,
-    this.perfil
+    this.perfil,
+    this.imagemPreview
   );
 
   tituloInput.value = '';
   descricaoInput.value = '';
   this.fotoSelecionada = '';
+  this.imagemPreview = '';
   this.ajustarAlturaDescricao(descricaoInput);
   this.telaChamados = 'lista';
   this.telaMudou.emit('lista');
@@ -90,6 +94,7 @@ export class Chamados {
   cancelarNovoChamado() {
     this.mensagemErro = '';
     this.fotoSelecionada = '';
+    this.imagemPreview = '';
     this.telaChamados = 'lista';
     this.telaMudou.emit('lista');
   }
@@ -126,9 +131,27 @@ export class Chamados {
   }
 
   selecionarFoto(input: HTMLInputElement) {
-    const arquivo = input.files?.[0];
-    this.fotoSelecionada = arquivo?.name ?? '';
+  const arquivo = input.files?.[0];
+
+  if (!arquivo) return;
+
+  if (!arquivo.type.startsWith('image/')) {
+    this.mensagemErro = 'Selecione um arquivo de imagem válido.';
+    return;
   }
+
+  this.fotoSelecionada = arquivo.name;
+
+  const leitor = new FileReader();
+
+  leitor.onload = () => {
+    this.imagemPreview = leitor.result as string;
+  };
+
+  leitor.readAsDataURL(arquivo);
+
+  this.mensagemErro = '';
+}
   ordenarPorUrgencia(chamados: Chamado[]): Chamado[] {
   return [...chamados].sort((a, b) => b.gravidade - a.gravidade);
   }
@@ -174,21 +197,19 @@ export class Chamados {
   }
 
   salvarStatusSindico() {
-    if (this.perfil !== 'sindico' || this.chamadoSelecionado === null) return;
+  if (this.perfil !== 'sindico' || this.chamadoSelecionado === null) return;
 
-    const statusAnterior = this.chamadoSelecionado.status;
-    this.chamadoSelecionado.status = this.statusSelecionadoSindico;
-    this.mensagemSucesso = 'Status atualizado com sucesso.';
+  const statusAnterior = this.chamadoSelecionado.status;
 
-    if (this.chamadoSelecionado.status === 'resolvido' && statusAnterior !== 'resolvido') {
-      this.chamadoSelecionado.dataConclusao = new Date().toISOString();
-    } else if (statusAnterior === 'resolvido'){
-      return this.chamadoSelecionado.dataConclusao;
-  }else {
-      delete this.chamadoSelecionado.dataConclusao;
-      
-    }
+  this.chamadoSelecionado.status = this.statusSelecionadoSindico;
+  this.mensagemSucesso = 'Status atualizado com sucesso.';
+
+  if (this.chamadoSelecionado.status === 'resolvido' && statusAnterior !== 'resolvido') {
+    this.chamadoSelecionado.dataConclusao = new Date().toISOString();
+  } else if (this.chamadoSelecionado.status !== 'resolvido') {
+    delete this.chamadoSelecionado.dataConclusao;
   }
+}
 
   removerChamado(chamado: Chamado) {
     if (!this.podeAlterar(chamado)) return;
@@ -266,4 +287,23 @@ export class Chamados {
   podeAlterar(chamado: Chamado): boolean {
     return this.perfil === 'sindico' || chamado.criadoPor === this.usuarioLogado;
   }
+
+  calculoExpiracao(chamado: Chamado): number | null {
+  if (chamado.status !== 'resolvido' || !chamado.dataConclusao) return null;
+
+  const dataConclusao = new Date(chamado.dataConclusao);
+
+  if (Number.isNaN(dataConclusao.getTime())) return null;
+
+  const tempoPassado = Date.now() - dataConclusao.getTime();
+
+  const diasPassados = Math.floor(
+    tempoPassado / (1000 * 60 * 60 * 24)
+  );
+
+  const diasRestantes = this.prazoExpiracao - diasPassados;
+
+  return Math.max(0, diasRestantes);
+}
+
 }

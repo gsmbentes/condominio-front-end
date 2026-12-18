@@ -18,6 +18,7 @@ export type Chamado = {
   criadoPor: string;
   excluidoPor?: string;
   perfilCriador: string;
+  foto?: string;
   dataConclusao?: string;
 };
 
@@ -242,8 +243,8 @@ export class CondominioStore {
     return true;
   }
 
-  criarChamado(titulo: string, descricao: string, categoria: string, gravidade: number, criadoPor: string, perfilCriador: string): void {
-    this.chamados.push({ id: this.proximoChamadoId++, titulo, descricao, categoria, gravidade, status: 'aberto', criadoPor, perfilCriador });
+  criarChamado(titulo: string, descricao: string, categoria: string, gravidade: number, criadoPor: string, perfilCriador: string, foto = ''): void {
+    this.chamados.push({ id: this.proximoChamadoId++, titulo, descricao, categoria, gravidade, status: 'aberto', criadoPor, perfilCriador, foto });
   }
 
 criarEntrega(morador: string, descricao: string, foto: string,criadoPor: string): Entrega {

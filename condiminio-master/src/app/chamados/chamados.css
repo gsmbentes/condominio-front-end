@@ -1395,3 +1395,33 @@ button.botao-perigo:hover {
     width: 100%;
   }
 }
+
+.foto-detalhe {
+  margin-top: 28px;
+}
+
+.foto-detalhe h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.imagem-chamado {
+  display: block;
+  width: min(100%, 560px);
+  max-height: 420px;
+  border: 1px solid var(--cor-input);
+  border-radius: 12px;
+  background: var(--cor-card);
+  object-fit: contain;
+  object-position: left center;
+}
+
+.imagem-preview {
+  margin-top: 8px;
+}
+
+.sem-foto-chamado {
+  margin: 0;
+  color: var(--cor-card-escuro);
+  font-size: 14px;
+}

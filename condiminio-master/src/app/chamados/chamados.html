@@ -179,6 +179,19 @@
         <p>{{ chamadoSelecionado.descricao }}</p>
       </section>
 
+      <section class="foto-detalhe">
+        <h3>Foto enviada pelo morador</h3>
+        @if (chamadoSelecionado.foto) {
+          <img
+            class="imagem-chamado"
+            [src]="chamadoSelecionado.foto"
+            [alt]="'Foto do chamado: ' + chamadoSelecionado.titulo"
+          />
+        } @else {
+          <p class="sem-foto-chamado">Nenhuma foto foi anexada a este chamado.</p>
+        }
+      </section>
+
       <fieldset class="atualizar-status">
         <legend>Atualizar status</legend>
         <div>
@@ -249,6 +262,10 @@
         <small>{{ fotoSelecionada === '' ? 'Ajuda o síndico a entender o problema' : 'Foto selecionada. Clique para trocar.' }}</small>
       </span>
     </label>
+
+    @if (imagemPreview !== '') {
+      <img class="imagem-chamado imagem-preview" [src]="imagemPreview" alt="Prévia da foto selecionada" />
+    }
 
     @if (mensagemErro !== '') {
       <p class="mensagem-erro">{{ mensagemErro }}</p>
