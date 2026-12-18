@@ -18,6 +18,7 @@ export type Chamado = {
   criadoPor: string;
   excluidoPor?: string;
   perfilCriador: string;
+  dataConclusao?: string;
 };
 
 export type Assembleia = {

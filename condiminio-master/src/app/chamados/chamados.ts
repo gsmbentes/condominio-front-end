@@ -34,6 +34,7 @@ export class Chamados {
   resolver(chamado: Chamado) {
     if (this.perfil !== 'sindico' || chamado.status !== 'aberto') return;
     chamado.status = 'resolvido';
+    chamado.dataConclusao = new Date().toISOString();
     this.mensagemSucesso = 'Chamado marcado como resolvido.';
   }
 
@@ -175,8 +176,18 @@ export class Chamados {
   salvarStatusSindico() {
     if (this.perfil !== 'sindico' || this.chamadoSelecionado === null) return;
 
+    const statusAnterior = this.chamadoSelecionado.status;
     this.chamadoSelecionado.status = this.statusSelecionadoSindico;
     this.mensagemSucesso = 'Status atualizado com sucesso.';
+
+    if (this.chamadoSelecionado.status === 'resolvido' && statusAnterior !== 'resolvido') {
+      this.chamadoSelecionado.dataConclusao = new Date().toISOString();
+    } else if (statusAnterior === 'resolvido'){
+      return this.chamadoSelecionado.dataConclusao;
+  }else {
+      delete this.chamadoSelecionado.dataConclusao;
+      
+    }
   }
 
   removerChamado(chamado: Chamado) {
